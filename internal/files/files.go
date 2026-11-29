@@ -30,6 +30,28 @@ func IsFileExist(path string) bool {
 	return false
 }
 
+// IsDirectoryExist will check whether the path exists and is a directory.
+func IsDirectoryExist(path string) bool {
+	info, err := os.Stat(path)
+	if os.IsNotExist(err) {
+		log.Debug().Str("path", path).Msg("directory does not exist")
+		return false
+	}
+
+	if err != nil {
+		log.Warn().Err(err).Str("path", path).Msg("Unknown error.")
+		return false
+	}
+
+	if !info.IsDir() {
+		log.Debug().Str("path", path).Msg("path is not a directory")
+		return false
+	}
+
+	log.Debug().Str("path", path).Msg("directory exists")
+	return true
+}
+
 // Check filepath is valid or not.
 //
 // This method will only ignore is actually exist or not,

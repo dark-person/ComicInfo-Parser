@@ -1,5 +1,12 @@
 package services
 
+import (
+	"os"
+
+	"github.com/dark-person/comicinfo-parser/internal/files"
+	"github.com/rs/zerolog/log"
+)
+
 // Response for get directory method. Designed due to wails API only allow single return.
 type DirectoryResp struct {
 	SelectedDir string
@@ -22,6 +29,25 @@ func (s *ComicService) GetDirectory(dir string) DirectoryResp {
 		SetTitle("Select Directory").
 		CanChooseDirectories(true).
 		CanChooseFiles(false)
+
+	// Create the specified directory when it does not exist.
+	if dir != "" && !files.IsDirectoryExist(dir) {
+		err := os.MkdirAll(dir, 0755)
+		if err != nil {
+			log.Error().
+				Err(err).
+				Str("dir", dir).
+				Msg("Folder create failed.")
+
+			// Change directory to empty, enforce skip setDirectory
+			dir = ""
+
+		} else {
+			log.Debug().
+				Str("dir", dir).
+				Msg("Folder is not exist, auto created.")
+		}
+	}
 
 	if dir != "" {
 		dialog.SetDirectory(dir)
