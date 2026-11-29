@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestIsFileExist(t *testing.T) {
@@ -35,6 +36,27 @@ func TestIsFileExist(t *testing.T) {
 		if got := IsFileExist(tt.path); got != tt.want {
 			t.Errorf("IsFileExist() = %v, want %v", got, tt.want)
 		}
+	}
+}
+
+func TestIsDirectoryExist(t *testing.T) {
+	dir := t.TempDir()
+
+	// Create an dummy file for testing purpose
+	file := filepath.Join(dir, "file")
+	require.NoError(t, os.WriteFile(file, []byte("test"), 0600))
+
+	tests := []struct {
+		path string
+		want bool
+	}{
+		{dir, true},
+		{filepath.Join(dir, "missing"), false},
+		{file, false},
+	}
+
+	for _, tt := range tests {
+		assert.Equal(t, tt.want, IsDirectoryExist(tt.path))
 	}
 }
 
