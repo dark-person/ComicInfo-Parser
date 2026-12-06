@@ -78,20 +78,20 @@ func (p *DateFileProvider) Fill(input *comicinfo.ComicInfo) (*comicinfo.ComicInf
 
 	case formatYear:
 		input.Year = t.Year()
-		tryRemove(dateFile)
+		tryRemove(filepath.Join(p.folderPath, dateFile))
 		return input, nil
 
 	case formatYearMonth:
 		input.Year = t.Year()
 		input.Month = int(t.Month())
-		tryRemove(dateFile)
+		tryRemove(filepath.Join(p.folderPath, dateFile))
 		return input, nil
 
 	case formatYearMonthDay:
 		input.Year = t.Year()
 		input.Month = int(t.Month())
 		input.Day = t.Day()
-		tryRemove(dateFile)
+		tryRemove(filepath.Join(p.folderPath, dateFile))
 		return input, nil
 
 	default:
