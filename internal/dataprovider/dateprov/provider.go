@@ -78,21 +78,35 @@ func (p *DateFileProvider) Fill(input *comicinfo.ComicInfo) (*comicinfo.ComicInf
 
 	case formatYear:
 		input.Year = t.Year()
+		tryRemove(dateFile)
 		return input, nil
 
 	case formatYearMonth:
 		input.Year = t.Year()
 		input.Month = int(t.Month())
+		tryRemove(dateFile)
 		return input, nil
 
 	case formatYearMonthDay:
 		input.Year = t.Year()
 		input.Month = int(t.Month())
 		input.Day = t.Day()
+		tryRemove(dateFile)
 		return input, nil
 
 	default:
 		panic("Unknown format used.")
+	}
+}
+
+// tryRemove will remove given path in file system. Any error during I/O will be log only to reduce impacts.
+func tryRemove(path string) {
+	err := os.Remove(path)
+	if err != nil {
+		log.Warn().
+			Err(err).
+			Str("path", path).
+			Msg("Failed to delete date file.")
 	}
 }
 
