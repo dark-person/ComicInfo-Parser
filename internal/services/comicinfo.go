@@ -4,6 +4,7 @@ import (
 	"github.com/dark-person/comicinfo-parser/internal/comicinfo"
 	"github.com/dark-person/comicinfo-parser/internal/dataprovider"
 	"github.com/dark-person/comicinfo-parser/internal/dataprovider/cfgprov"
+	"github.com/dark-person/comicinfo-parser/internal/dataprovider/dateprov"
 	"github.com/dark-person/comicinfo-parser/internal/dataprovider/fsprov"
 	"github.com/dark-person/comicinfo-parser/internal/dataprovider/historyprov"
 	"github.com/dark-person/comicinfo-parser/internal/dircheck"
@@ -44,7 +45,7 @@ func (s *ComicService) GetComicInfo(folder string) ComicInfoResponse {
 		}
 	}
 
-	// ------------------- Fill data ---------------------
+	// ================ Fill data ===============================
 	var prov dataprovider.DataProvider
 
 	// Prepare empty comicinfo
@@ -60,6 +61,7 @@ func (s *ComicService) GetComicInfo(folder string) ComicInfoResponse {
 			ErrorMessage: err.Error(),
 		}
 	}
+	// -----------------------------------------------------
 
 	// Autofill by folder path (intermediate folder + book folder name)
 	prov = historyprov.New(s.DB, s.cfg.Preference.ComicDir, absPath)
@@ -70,6 +72,19 @@ func (s *ComicService) GetComicInfo(folder string) ComicInfoResponse {
 		log.Debug().Err(err).Msg("acceptable error caught")
 	}
 
+	// -----------------------------------------------------
+
+	// Fill by date file
+	prov = dateprov.New(absPath)
+	c, err = prov.Fill(c)
+
+	// Consider as acceptable error, log error only
+	if err != nil {
+		log.Debug().Err(err).Msg("acceptable error caught")
+	}
+
+	// -----------------------------------------------------
+
 	// Fill by configuration
 	prov = cfgprov.New(s.cfg, absPath)
 	c, err = prov.Fill(c)
@@ -78,6 +93,8 @@ func (s *ComicService) GetComicInfo(folder string) ComicInfoResponse {
 	if err != nil {
 		log.Debug().Err(err).Msg("acceptable error caught")
 	}
+
+	// -----------------------------------------------------
 
 	// Return result
 	return ComicInfoResponse{
