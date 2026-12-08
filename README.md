@@ -86,6 +86,30 @@ For example, to auto fill `me-value` to `Genre` when detect `my-value` in book n
 
 User should use software with GUI to perform CRUD for database.
 
+#### Date File
+
+Program can also auto fill `Year`, `Month`, and `Day` by placing a temporary file (with **no file extension**) inside the comic folder.
+
+Supported filename formats:
+
+| Format     | Example    | Fields Filled          |
+| ---------- | ---------- | ---------------------- |
+| `yyyy`     | `2026`     | `Year`                 |
+| `yyyyMM`   | `202612`   | `Year`, `Month`        |
+| `yyyyMMdd` | `20261206` | `Year`, `Month`, `Day` |
+
+For example:
+
+```
+{comic-title}/
+├─ 20261206
+├─ {...images file}
+```
+
+> [!NOTE]
+> - The date file will be **automatically removed** after it is read.
+> - Only one date file is allowed per comic folder; if multiple valid date files are found, they will be ignored.
+
 ### Option to Export ComicInfo
 
 After preview & press button to export, User can defined export folder, and export in following options:
