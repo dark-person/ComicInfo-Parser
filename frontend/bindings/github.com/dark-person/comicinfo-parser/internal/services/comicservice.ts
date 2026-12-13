@@ -169,6 +169,18 @@ export function GetComicInfo(folder: string): $CancellablePromise<$models.ComicI
 }
 
 /**
+ * Get the comic info by scan the given folder.
+ * This function will not create/modify the comicinfo xml.
+ * 
+ * This function will return a comicInfo struct, with error message in string.
+ */
+export function GetComicInfoWithRootFolder(rootFolder: string, targetFolder: string): $CancellablePromise<$models.ComicInfoResponse> {
+    return $Call.ByID(2996541098, rootFolder, targetFolder).then(($result: any) => {
+        return $$createType4($result);
+    });
+}
+
+/**
  * Attempt to load default output directory.
  * If no default directory is set, then return input directory instead.
  */
