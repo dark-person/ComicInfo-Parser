@@ -43,3 +43,5 @@ build/android/gen/
 
 # Configuration file
 config.yaml
+build/darwin/icons.icns
+build/windows/icon.ico
