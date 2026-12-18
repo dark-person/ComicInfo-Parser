@@ -21,7 +21,15 @@ type ComicInfoResponse struct {
 //
 // This function will return a comicInfo struct, with error message in string.
 func (s *ComicService) GetComicInfo(folder string) ComicInfoResponse {
-	absPath := folder
+	return s.GetComicInfoWithRootFolder(s.cfg.Preference.ComicDir, folder)
+}
+
+// Get the comic info by scan the given folder.
+// This function will not create/modify the comicinfo xml.
+//
+// This function will return a comicInfo struct, with error message in string.
+func (s *ComicService) GetComicInfoWithRootFolder(rootFolder string, targetFolder string) ComicInfoResponse {
+	absPath := targetFolder
 
 	// Check Absolute path is empty or not
 	if absPath == "" {
@@ -64,7 +72,7 @@ func (s *ComicService) GetComicInfo(folder string) ComicInfoResponse {
 	// -----------------------------------------------------
 
 	// Autofill by folder path (intermediate folder + book folder name)
-	prov = historyprov.New(s.DB, s.cfg.Preference.ComicDir, absPath)
+	prov = historyprov.New(s.DB, rootFolder, absPath)
 	c, err = prov.Fill(c)
 
 	// Consider as acceptable error, log error only

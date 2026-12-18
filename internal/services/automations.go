@@ -62,7 +62,7 @@ func (s *ComicService) AutoGenerateXML(target string) AutomationResp {
 	// Loop directory
 	for _, path := range comicFolders {
 		// Start generate comicinfo
-		resp := s.GetComicInfo(path)
+		resp := s.GetComicInfoWithRootFolder(target, path)
 		if resp.ErrorMessage != "" {
 			return AutomationResp{ErrorMessage: resp.ErrorMessage}
 		}
