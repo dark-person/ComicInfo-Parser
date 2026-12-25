@@ -16,6 +16,8 @@ type AutomationActionItemProps = {
     buttonText: string;
     /** Indicate this action is danger action, change button look if true. */
     isDanger?: boolean;
+    /** Indicate whether the action button is disabled. */
+    disabled?: boolean;
     /** Optional extra class name for button. */
     buttonClassName?: string;
     /** Action when button is clicked. */
@@ -33,6 +35,7 @@ function AutomationActionItem(props: Readonly<AutomationActionItemProps>) {
             <Button
                 variant={props.isDanger ? "danger" : "outline-info"}
                 className={"text-nowrap " + (props.buttonClassName ?? "")}
+                disabled={props.disabled}
                 onClick={props.onClick}>
                 {props.buttonText ?? "run"}
             </Button>
@@ -64,6 +67,11 @@ export default function AutomationView({ modalController }: Readonly<AutomationV
     }, []);
 
     function startAutoGenerateComicinfo() {
+        if (state.directory.trim() === "") {
+            modalController.showErr("Please select a target folder first.");
+            return;
+        }
+
         modalController.loading();
 
         AutoGenerateXML(state.directory)
@@ -85,6 +93,11 @@ export default function AutomationView({ modalController }: Readonly<AutomationV
     }
 
     function startFormatFolderNames() {
+        if (state.directory.trim() === "") {
+            modalController.showErr("Please select a target folder first.");
+            return;
+        }
+
         modalController.loading();
 
         FormatFoldersName(state.directory)
@@ -126,6 +139,7 @@ export default function AutomationView({ modalController }: Readonly<AutomationV
                     title="Generate Comicinfo.xml"
                     description="This will help you to auto generate ComicInfo.xml as possible. This will only add value if file is already exist."
                     buttonText="Generate"
+                    disabled={state.directory.trim() === ""}
                     onClick={startAutoGenerateComicinfo}
                 />
 
@@ -133,6 +147,7 @@ export default function AutomationView({ modalController }: Readonly<AutomationV
                     title="Format folder names"
                     description="Format all comic folder to standard name."
                     buttonText="Run"
+                    disabled={state.directory.trim() === ""}
                     onClick={startFormatFolderNames}
                 />
             </ListGroup>
