@@ -107,6 +107,7 @@ For example:
 ```
 
 > [!NOTE]
+>
 > - The date file will be **automatically removed** after it is read.
 > - Only one date file is allowed per comic folder; if multiple valid date files are found, they will be ignored.
 
@@ -147,7 +148,18 @@ User can directly copy `{comic-title}/` folder to `komga` comic directory.
 
 ### Automation
 
-Provide method to auto generate Comicinfo.xml for all comic folders in given directory.
+Provide batch actions for all comic folders in the given directory:
+
+- **Generate `ComicInfo.xml`**: Auto generate `ComicInfo.xml` for all comic folders in the selected directory.
+- **Format folder names**: Rename all comic folders in the selected directory to a standard format using the default rules:
+    - Replace CJK and full-width square brackets (`【】`, `［］`) with ASCII brackets (`[]`)
+    - Add spaces before `[` / `(` and after `]` / `)`
+    - Join `) ]` into `)]`
+    - Remove spaces around the full-width vertical bar (`｜`)
+    - Collapse duplicate whitespace into a single space and trim leading/trailing spaces
+
+> [!NOTE]
+> If a formatted folder name already exists, a numeric suffix (`-1`, `-2`, ...) is automatically appended to avoid overwriting existing folders.
 
 ![Automation](screenshots/automation.png)
 
