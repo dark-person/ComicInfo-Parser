@@ -10,9 +10,8 @@ import (
 )
 
 func TestSafeRenameFolder(t *testing.T) {
-	tmpDir := t.TempDir()
-
 	t.Run("normal", func(t *testing.T) {
+		tmpDir := t.TempDir()
 		oldPath := filepath.Join(tmpDir, "source")
 		newPath := filepath.Join(tmpDir, "target")
 
@@ -30,6 +29,7 @@ func TestSafeRenameFolder(t *testing.T) {
 	})
 
 	t.Run("number-suffix-1", func(t *testing.T) {
+		tmpDir := t.TempDir()
 		oldPath := filepath.Join(tmpDir, "source")
 		newPath := filepath.Join(tmpDir, "target")
 
@@ -47,6 +47,7 @@ func TestSafeRenameFolder(t *testing.T) {
 	})
 
 	t.Run("number-suffix-2", func(t *testing.T) {
+		tmpDir := t.TempDir()
 		oldPath := filepath.Join(tmpDir, "source")
 		newPath := filepath.Join(tmpDir, "target")
 
@@ -64,6 +65,7 @@ func TestSafeRenameFolder(t *testing.T) {
 	})
 
 	t.Run("identical", func(t *testing.T) {
+		tmpDir := t.TempDir()
 		dirPath := filepath.Join(tmpDir, "same")
 		require.NoError(t, os.Mkdir(dirPath, 0755))
 
@@ -75,6 +77,7 @@ func TestSafeRenameFolder(t *testing.T) {
 	})
 
 	t.Run("source not exist", func(t *testing.T) {
+		tmpDir := t.TempDir()
 		oldPath := filepath.Join(tmpDir, "non-existent")
 		newPath := filepath.Join(tmpDir, "target")
 

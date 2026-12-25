@@ -71,9 +71,19 @@ func TestDefault(t *testing.T) {
 			want:  "[Author (Alias)] Title",
 		},
 		{
-			name:  "removes spaces around fullwidth bar",
-			input: "Title (Alt) ｜ Subtitle",
+			name:  "removes single spaces around fullwidth bar",
+			input: "Title ｜ Subtitle",
+			want:  "Title｜Subtitle",
+		},
+		{
+			name:  "removes single space inserted after closing paren before fullwidth bar",
+			input: "Title (Alt)｜Subtitle",
 			want:  "Title (Alt)｜Subtitle",
+		},
+		{
+			name:  "leaves one space before fullwidth bar when closing paren already had a space",
+			input: "Title (Alt) ｜ Subtitle",
+			want:  "Title (Alt) ｜Subtitle",
 		},
 		{
 			name:  "collapses duplicate whitespace and trims",
