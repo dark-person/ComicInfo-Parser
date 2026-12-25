@@ -105,14 +105,15 @@ func (s *ComicService) FormatFoldersName(target string) AutomationResp {
 			continue
 		}
 
-		_, err := files.SafeRenameFolder(folder, newPath)
+		finalPath, err := files.SafeRenameFolder(folder, newPath)
 		if err != nil {
 			log.Warn().Err(err).Msg("Failed to rename, skipped")
+			continue
 		}
 
 		log.Trace().
 			Str("old path", folder).
-			Str("new path", newPath).
+			Str("new path", finalPath).
 			Msg("folder formatted and renamed.")
 	}
 
