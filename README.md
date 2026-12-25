@@ -35,7 +35,7 @@ By "Save" button, you can generate `ComicInfo.xml` file in selected folder autom
 
 ### Use inputted values
 
-Every timer user export comicinfo, the input value will be save to local database file automatically.
+Every timer user export comicinfo (in non-automation action), the input value will be save to local database file automatically.
 
 User can use these values when they generate another comicinfo, with easy-to-use GUI.
 
