@@ -60,6 +60,8 @@ func main() {
 
 	comicService := services.NewComicService(cfg, l)
 	comicService.SetApp(app)
+	comicService.DBPath = path
+
 	app.RegisterService(application.NewService(comicService))
 
 	app.Window.NewWithOptions(application.WebviewWindowOptions{

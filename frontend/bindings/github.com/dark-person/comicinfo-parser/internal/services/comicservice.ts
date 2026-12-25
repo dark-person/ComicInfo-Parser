@@ -256,6 +256,13 @@ export function QuickExportKomga(inputDir: string): $CancellablePromise<string> 
 }
 
 /**
+ * RevealDatabaseFile opens Windows File Explorer and selects the database file.
+ */
+export function RevealDatabaseFile(): $CancellablePromise<void> {
+    return $Call.ByID(4148943549);
+}
+
+/**
  * Run soft delete process,
  * which will move the last exported comic folder to trash bin in config file.
  * 
