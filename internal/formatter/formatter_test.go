@@ -1,0 +1,95 @@
+package formatter
+
+import (
+	"testing"
+
+	"github.com/stretchr/testify/assert"
+)
+
+func TestNew(t *testing.T) {
+	f := New()
+
+	assert.NotNil(t, f)
+	assert.Empty(t, f.rules)
+	assert.Equal(t, "  [Raw]  Title  ", f.Format("  [Raw]  Title  "))
+}
+
+func TestAddRules(t *testing.T) {
+	t.Run("applies rules in order", func(t *testing.T) {
+		f := New()
+		f.AddRules(
+			func(s string) string { return s + "-first" },
+			func(s string) string { return s + "-second" },
+		)
+
+		assert.Equal(t, "base-first-second", f.Format("base"))
+	})
+
+	t.Run("appends rules across multiple calls", func(t *testing.T) {
+		f := New()
+		f.AddRules(NormalizeBrackets)
+		f.AddRules(NoDuplicateSpaceAndTrim)
+
+		assert.Equal(t, "[Tag] Title", f.Format("  【Tag】   Title  "))
+	})
+
+	t.Run("panics when first rule is nil", func(t *testing.T) {
+		f := New()
+
+		assert.PanicsWithValue(t, "nil rule is passing", func() {
+			f.AddRules(nil)
+		})
+	})
+}
+
+func TestDefault(t *testing.T) {
+	f := Default()
+
+	tests := []struct {
+		name  string
+		input string
+		want  string
+	}{
+		{
+			name:  "empty string",
+			input: "",
+			want:  "",
+		},
+		{
+			name:  "already formatted",
+			input: "[Author] Title (2024)",
+			want:  "[Author] Title (2024)",
+		},
+		{
+			name:  "normalizes CJK and fullwidth brackets with spacing",
+			input: "  【Author】［Group］Title(v01)  ",
+			want:  "[Author] [Group] Title (v01)",
+		},
+		{
+			name:  "joins nested closing brackets",
+			input: "[Author (Alias)]Title",
+			want:  "[Author (Alias)] Title",
+		},
+		{
+			name:  "removes spaces around fullwidth bar",
+			input: "Title (Alt) ｜ Subtitle",
+			want:  "Title (Alt)｜Subtitle",
+		},
+		{
+			name:  "collapses duplicate whitespace and trims",
+			input: " \t [Author]   Title \n [Tag] \t ",
+			want:  "[Author] Title [Tag]",
+		},
+		{
+			name:  "combined real-world folder name",
+			input: "【Circle (Artist)】Title(CH)｜Subtitle［DL］",
+			want:  "[Circle (Artist)] Title (CH)｜Subtitle [DL]",
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			assert.Equal(t, tt.want, f.Format(tt.input))
+		})
+	}
+}

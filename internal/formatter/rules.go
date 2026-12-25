@@ -1,0 +1,50 @@
+package formatter
+
+import "strings"
+
+// NoDuplicateSpaceAndTrim collapses runs of whitespace into a single ASCII space
+// and removes leading and trailing whitespace.
+func NoDuplicateSpaceAndTrim(input string) string {
+	return strings.Join(strings.Fields(input), " ")
+}
+
+// SpaceBeforeOpenBracket inserts a space before every '[' and '(' character.
+func SpaceBeforeOpenBracket(input string) string {
+	t := strings.ReplaceAll(input, "[", " [")
+	t = strings.ReplaceAll(t, "(", " (")
+	return t
+}
+
+// SpaceAfterCloseBracket inserts a space after every ']' and ')' character.
+func SpaceAfterCloseBracket(input string) string {
+	t := strings.ReplaceAll(input, "]", "] ")
+	t = strings.ReplaceAll(t, ")", ") ")
+	return t
+}
+
+// JoinClosingBrackets removes the space between ')' and ']' (replacing ") ]" with ")]").
+func JoinClosingBrackets(input string) string {
+	t := strings.ReplaceAll(input, ") ]", ")]")
+	return t
+}
+
+// NoSpaceAroundBar removes the space around fullwidth vertical bar '｜'.
+func NoSpaceAroundBar(input string) string {
+	t := input
+
+	t = strings.ReplaceAll(t, " ｜", "｜")
+	t = strings.ReplaceAll(t, "｜ ", "｜")
+	return t
+}
+
+// NormalizeBrackets replaces CJK and fullwidth square brackets with ASCII square brackets '[' and ']'.
+func NormalizeBrackets(input string) string {
+	t := input
+
+	t = strings.ReplaceAll(t, "【", "[")
+	t = strings.ReplaceAll(t, "】", "]")
+	t = strings.ReplaceAll(t, "［", "[")
+	t = strings.ReplaceAll(t, "］", "]")
+
+	return t
+}
