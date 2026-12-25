@@ -70,3 +70,7 @@ tag-dev: 	## Create local git tag for current time, with timezone in UTC+0
 .PHONY: test
 test:		## Perform all tests of golang
 	go test ./... -count=1
+
+.PHONY: lint
+lint:		## Run golangci-lint
+	golangci-lint run

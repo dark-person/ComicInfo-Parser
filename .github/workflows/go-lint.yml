@@ -1,0 +1,61 @@
+name: Go Lint
+
+on:
+  pull_request:
+    branches: ["master"]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  lint:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.x"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        run: npm ci
+        working-directory: frontend
+
+      - name: Build frontend assets
+        run: npm run build
+        working-directory: frontend
+
+      - name: Run golangci-lint
+        uses: golangci/golangci-lint-action@v10
+        with:
+          version: v2.16.0
+          only-new-issues: true
+          args: --timeout=5m --output.text.path=lint-report.txt
+
+      - name: Ensure lint report exists
+        if: always()
+        shell: pwsh
+        run: |
+          if (-not (Test-Path lint-report.txt)) {
+            "golangci-lint did not produce a report; inspect the workflow logs for setup or execution errors." |
+              Set-Content lint-report.txt
+          }
+
+      - name: Upload lint report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: golangci-report-${{ github.run_id }}
+          path: lint-report.txt
+          if-no-files-found: error
+          retention-days: 7

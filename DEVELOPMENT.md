@@ -18,6 +18,10 @@ If you want to develop in a browser and have access to your Go methods, there is
 
 To build a re-distributable, production mode package, use `wails build`.
 
+## Go Linting
+
+Build the app once with `wails3 build` to generate the embedded frontend assets, then install [golangci-lint](https://golangci-lint.run/welcome/install/) and run `make lint` to check the Go code locally. Linux builds also need Wails' native development dependencies. Pull requests run the linter in a separate workflow, annotate newly introduced issues, and receive a PR comment with the failure report if linting does not pass.
+
 ## Makefile
 
 A `Makefile` is provided for easy development. Please enter `make help` for available commands.
