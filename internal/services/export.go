@@ -68,7 +68,7 @@ func (s *ComicService) QuickExportKomga(inputDir string) string {
 	}
 
 	// Write ComicInfo.xml
-	err = s.saveComicInfo(inputDir, c)
+	err = s.saveComicInfoWithHistory(inputDir, c)
 	if err != nil {
 		return err.Error()
 	}
@@ -122,12 +122,10 @@ func (s *ComicService) saveToHistory(c *comicinfo.ComicInfo) error {
 	return store.InsertMultiHistory(s.DB, values...)
 }
 
-// Export the ComicInfo struct to XML file.
-// This will create/overwrite ComicInfo.xml inside originalDir.
+// saveComicInfo exports the ComicInfo struct to ComicInfo.xml inside originalDir,
+// creating or overwriting the file without modifying the history database.
 //
-// OriginalDir & comicinfo MUST be valid, or an error will be returned.
-//
-// The originalDir MUST be absolute path to write it precisely.
+// Both originalDir (MUST be absolute path) and c must be valid, otherwise an error is returned.
 func (s *ComicService) saveComicInfo(originalDir string, c *comicinfo.ComicInfo) error {
 	// Check parameter values
 	if c == nil {
@@ -139,7 +137,17 @@ func (s *ComicService) saveComicInfo(originalDir string, c *comicinfo.ComicInfo)
 	}
 
 	// Save ComicInfo.xml
-	err := comicinfo.Save(c, filepath.Join(originalDir, comicInfoFile))
+	return comicinfo.Save(c, filepath.Join(originalDir, comicInfoFile))
+}
+
+// saveComicInfoWithHistory exports the ComicInfo struct to ComicInfo.xml inside originalDir
+// and saves its metadata to the history database.
+//
+// Both originalDir (MUST be absolute path) and c must be valid, otherwise an error is returned.
+//
+// History database errors are logged and do not cause this function to return an error.
+func (s *ComicService) saveComicInfoWithHistory(originalDir string, c *comicinfo.ComicInfo) error {
+	err := s.saveComicInfo(originalDir, c)
 	if err != nil {
 		return err
 	}
@@ -159,7 +167,7 @@ func (s *ComicService) saveComicInfo(originalDir string, c *comicinfo.ComicInfo)
 // If the process success, then function will output empty string.
 // Otherwise, function will return the reason for error.
 func (s *ComicService) ExportXML(originalDir string, c *comicinfo.ComicInfo) (errorMsg string) {
-	err := s.saveComicInfo(originalDir, c)
+	err := s.saveComicInfoWithHistory(originalDir, c)
 	if err != nil {
 		return err.Error()
 	}
@@ -214,7 +222,7 @@ func (s *ComicService) exportCbz(inputDir string, exportDir string, c *comicinfo
 	}
 
 	// Save ComicInfo.xml
-	err := s.saveComicInfo(inputDir, c)
+	err := s.saveComicInfoWithHistory(inputDir, c)
 	if err != nil {
 		return err.Error()
 	}
