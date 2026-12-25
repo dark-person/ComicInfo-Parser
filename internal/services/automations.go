@@ -5,6 +5,8 @@ import (
 	"path/filepath"
 
 	"github.com/dark-person/comicinfo-parser/internal/dircheck"
+	"github.com/dark-person/comicinfo-parser/internal/files"
+	"github.com/dark-person/comicinfo-parser/internal/formatter"
 	"github.com/rs/zerolog/log"
 )
 
@@ -73,6 +75,45 @@ func (s *ComicService) AutoGenerateXML(target string) AutomationResp {
 		if err != nil {
 			return AutomationResp{ErrorMessage: err.Error()}
 		}
+	}
+
+	return AutomationResp{ErrorMessage: ""}
+}
+
+// FormatFoldersName will identify all comic folder by filepath.Walk,
+// and rename their folder name to standard format.
+func (s *ComicService) FormatFoldersName(target string) AutomationResp {
+	// First locate all directory that is valid comic folder
+	comicFolders, err := findValidComicFolders(target)
+
+	log.Trace().Strs("folders", comicFolders).Err(err).Send()
+	if err != nil {
+		return AutomationResp{ErrorMessage: err.Error()}
+	}
+
+	// Prepare default rule set for formatter
+	f := formatter.Default()
+
+	// Rename folder
+	for _, folder := range comicFolders {
+		parent := filepath.Dir(folder)
+		newBase := f.Format(filepath.Base(folder))
+		newPath := filepath.Join(parent, newBase)
+
+		// Skip if path unchanged, prevent IO
+		if folder == newPath {
+			continue
+		}
+
+		_, err := files.SafeRenameFolder(folder, newPath)
+		if err != nil {
+			log.Warn().Err(err).Msg("Failed to rename, skipped")
+		}
+
+		log.Trace().
+			Str("old path", folder).
+			Str("new path", newPath).
+			Msg("folder formatted and renamed.")
 	}
 
 	return AutomationResp{ErrorMessage: ""}

@@ -86,6 +86,16 @@ export function ExportXML(originalDir: string, c: comicinfo$0.ComicInfo | null):
 }
 
 /**
+ * FormatFoldersName will identify all comic folder by filepath.Walk,
+ * and rename their folder name to standard format.
+ */
+export function FormatFoldersName(target: string): $CancellablePromise<$models.AutomationResp> {
+    return $Call.ByID(2988322738, target).then(($result: any) => {
+        return $$createType0($result);
+    });
+}
+
+/**
  * Get all word with complete structure that stored in database and will be used in auto fill.
  */
 export function GetAllAutofillWord(): $CancellablePromise<store$0.AutofillWord[]> {
