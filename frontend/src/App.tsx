@@ -15,6 +15,7 @@ import AutofillView from "@/views/AutofillView";
 import AutomationView from "@/views/AutomationView";
 import CreateCbzView from "@/views/CreateCbzView";
 import HelpView from "@/views/HelpView";
+import SettingsView from "@/views/SettingsView";
 
 /**
  * The main component to be displayed. It will handle all pages data & timing to display.
@@ -79,6 +80,9 @@ function App() {
                 </Tab>
                 <Tab eventKey={"help"} title={"Help"}>
                     <HelpView />
+                </Tab>
+                <Tab eventKey={"settings"} title={"Settings"}>
+                    <SettingsView modalController={modalController} />
                 </Tab>
             </Tabs>
         </div>

@@ -21,6 +21,7 @@ type ComicService struct {
 	cfg *config.ProgramConfig
 
 	lastExportedComic string // last exported comic folder path, for soft delete purpose
+	DBPath            string // database path, for reveal usage
 }
 
 // Create a new ComicService with specified config.
