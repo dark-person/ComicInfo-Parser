@@ -196,6 +196,9 @@ You should use absolute paths as possible. If folder is missing, then program wi
 | `metadata.default-number` | string  | `Number` in comicinfo                                                   | use empty value                                    |
 | `log`                     | struct  | Log settings                                                            | N/a                                                |
 | `log.level`               | string  | `trace`, `debug`, `info`, `warn`, `error`, `fatal`, `panic`, `disabled` | `info`                                             |
+| `log.file`                | struct  | Optional log file output settings (console log is always enabled)       | N/a                                                |
+| `log.file.enabled`        | boolean | enable or disable writing logs to a file without ANSI colors            | `false`                                            |
+| `log.file.path`           | string  | path of log file                                                        | `./comicinfo-parser.log`                           |
 
 ## Data
 

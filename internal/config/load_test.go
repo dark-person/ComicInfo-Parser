@@ -131,3 +131,52 @@ func TestLoadYamlLogLevel(t *testing.T) {
 		assert.Equal(t, tt.wanted, c.LogConfig.Level())
 	}
 }
+
+// TestLoadYamlLogFile verifies default, empty-path, and relative-path handling for log.file.
+func TestLoadYamlLogFile(t *testing.T) {
+	exPath, err := os.Getwd()
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	tests := []struct {
+		name        string
+		yaml        string
+		wantEnabled bool
+		wantPath    string
+	}{
+		{
+			name:        "omitted uses disabled default",
+			yaml:        "log:\n  level: info\n",
+			wantEnabled: false,
+			wantPath:    "",
+		},
+		{
+			name:        "enabled with empty path stays empty for runtime default",
+			yaml:        "log:\n  file:\n    enabled: true\n    path:\n",
+			wantEnabled: true,
+			wantPath:    "",
+		},
+		{
+			name:        "enabled with relative path resolves to absolute path",
+			yaml:        "log:\n  file:\n    enabled: true\n    path: ./logs/app.log\n",
+			wantEnabled: true,
+			wantPath:    filepath.Join(exPath, "./logs/app.log"),
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			path := filepath.Join(t.TempDir(), "config.yaml")
+			if err := os.WriteFile(path, []byte(tt.yaml), 0600); err != nil {
+				t.Fatal(err)
+			}
+
+			c, err := LoadYaml(path)
+
+			assert.NoError(t, err)
+			assert.Equal(t, tt.wantEnabled, c.LogConfig.File.Enabled)
+			assert.Equal(t, tt.wantPath, c.LogConfig.File.Path)
+		})
+	}
+}

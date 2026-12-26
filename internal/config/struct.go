@@ -40,7 +40,14 @@ type trashBinConfig struct {
 
 // logConfig is config for log settings.
 type logConfig struct {
-	LogLevelStr string `koanf:"level"` // Log level, empty string imply use INFO. Use Level() to get zerolog level.
+	LogLevelStr string        `koanf:"level"` // Log level, empty string imply use INFO. Use Level() to get zerolog level.
+	File        logFileConfig `koanf:"file"`  // Log file output settings.
+}
+
+// logFileConfig is config for optional log file output.
+type logFileConfig struct {
+	Enabled bool   `koanf:"enabled"` // Whether to also write logs to a file.
+	Path    string `koanf:"path"`    // Log file path, empty string imply default "./comicinfo-parser.log".
 }
 
 // Level will convert logConfig value into zerolog.Level for global log level setting.
@@ -82,6 +89,10 @@ func Default() *ProgramConfig {
 		},
 		LogConfig: logConfig{
 			LogLevelStr: "",
+			File: logFileConfig{
+				Enabled: false,
+				Path:    "",
+			},
 		},
 	}
 }

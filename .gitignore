@@ -45,3 +45,6 @@ build/android/gen/
 config.yaml
 build/darwin/icons.icns
 build/windows/icon.ico
+
+# Log
+*.log

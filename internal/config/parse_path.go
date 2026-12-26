@@ -32,5 +32,10 @@ func (cfg *ProgramConfig) parse() error {
 	}
 
 	cfg.Database.Path, err = parsePath(cfg.Database.Path)
+	if err != nil {
+		return err
+	}
+
+	cfg.LogConfig.File.Path, err = parsePath(cfg.LogConfig.File.Path)
 	return err
 }

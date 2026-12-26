@@ -22,15 +22,25 @@ func main() {
 
 	log.Debug().Msg("Default Logger setup completed.")
 
+	// --------------------------------------------------------
+
 	// Load Config
 	cfg := assets.Config()
 	log.Warn().Any("config", cfg).Send()
+
+	// Check if file logger is needed
+	if cfg.LogConfig.File.Enabled {
+		logFile := setupFileLogger(cfg.LogConfig.File.Path)
+		defer logFile.Close()
+	}
 
 	// Setup logger with config level
 	level := cfg.LogConfig.Level()
 	log.Info().Str("log_level", level.String()).Msg("Log level specified.")
 
 	zerolog.SetGlobalLevel(level)
+
+	// --------------------------------------------------------
 
 	// Get Home Directory
 	home, err := os.UserHomeDir()
