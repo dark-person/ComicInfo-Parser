@@ -1,0 +1,36 @@
+import { Button, ListGroup } from "react-bootstrap";
+
+import type { ModalControl } from "@/controls/ModalControl";
+import { RevealDatabaseFile } from "@bindings/services/comicservice";
+
+type SettingsViewProps = {
+    /** Modal State to control display which dialog. */
+    modalController: ModalControl;
+};
+
+/** View for application settings. */
+export default function SettingsView({ modalController }: Readonly<SettingsViewProps>) {
+    function handleRevealDatabase() {
+        RevealDatabaseFile().catch((err) => {
+            modalController.showErr(String(err));
+        });
+    }
+
+    return (
+        <div id="Settings-Panel" className="mt-2 mx-5">
+            <h5 className="mb-4">Settings</h5>
+
+            <ListGroup className="mb-3 w-75 mx-auto">
+                <ListGroup.Item className="d-flex justify-content-between align-items-center">
+                    <div className="text-start me-2">
+                        <h5 className="mb-2">Reveal database file location</h5>
+                        <p className="mb-0 text-muted fw-light">Reveal Database File using.</p>
+                    </div>
+                    <Button variant="outline-info" className="text-nowrap" onClick={handleRevealDatabase}>
+                        Reveal
+                    </Button>
+                </ListGroup.Item>
+            </ListGroup>
+        </div>
+    );
+}
