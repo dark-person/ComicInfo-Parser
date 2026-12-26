@@ -17,7 +17,10 @@ var assetsFs embed.FS
 
 func main() {
 	// Setup logger with default level first
-	setupLogger(zerolog.DebugLevel)
+	setupConsoleLogger()
+	zerolog.SetGlobalLevel(zerolog.DebugLevel) // Important for log next line
+
+	log.Debug().Msg("Default Logger setup completed.")
 
 	// Load Config
 	cfg := assets.Config()
