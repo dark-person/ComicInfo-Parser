@@ -150,16 +150,14 @@ User can directly copy `{comic-title}/` folder to `komga` comic directory.
 
 Provide batch actions for all comic folders in the given directory:
 
-- **Generate `ComicInfo.xml`**: Auto generate `ComicInfo.xml` for all comic folders in the selected directory.
 - **Format folder names**: Rename all comic folders in the selected directory to a standard format using the default rules:
     - Replace CJK and full-width square brackets (`【】`, `［］`) with ASCII brackets (`[]`)
     - Add spaces before `[` / `(` and after `]` / `)`
     - Join `) ]` into `)]`
     - Remove spaces around the full-width vertical bar (`｜`)
     - Collapse duplicate whitespace into a single space and trim leading/trailing spaces
-
-> [!NOTE]
-> If a formatted folder name already exists, a numeric suffix (`-1`, `-2`, ...) is automatically appended to avoid overwriting existing folders.
+    - Automatic numeric suffix (`-1`, `-2`, ...) for existing older to avoid overwriting existing folders.
+- **Generate `ComicInfo.xml`**: Auto generate `ComicInfo.xml` for all comic folders in the selected directory.
 
 ![Automation](screenshots/automation.png)
 
