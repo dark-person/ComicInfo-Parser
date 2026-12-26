@@ -8,56 +8,62 @@ import (
 	"github.com/rs/zerolog/log"
 )
 
-// Setup logger to be used in these application.
-func setupLogger(level zerolog.Level) {
-	// Configure zerolog for console output
-	cw := zerolog.ConsoleWriter{
-		Out:         os.Stdout,
-		TimeFormat:  "2006-01-02 15:04:05.000",
-		FormatLevel: colorFormatter(),
-		FormatCaller: func(i any) string {
-			pathStr, ok := i.(string)
-			if !ok {
-				return "[unknown]"
-			}
-
-			return "[" + filepath.Base(pathStr) + "]"
-		},
+// consoleWriter creates the colorized stdout writer shared by logger setups.
+func consoleWriter() zerolog.ConsoleWriter {
+	return zerolog.ConsoleWriter{
+		Out:          os.Stdout,
+		TimeFormat:   "2006-01-02 15:04:05.000",
+		FormatLevel:  levelFormatter(),
+		FormatCaller: callerFormatter(),
 	}
-
-	// Set up global logger
-	mw := zerolog.MultiLevelWriter(cw)
-	log.Logger = zerolog.New(mw).With().Caller().Timestamp().Logger()
-	zerolog.SetGlobalLevel(level)
-
-	// Log something
-	log.Debug().Msg("Logger setup completed.")
 }
 
-// Create a new formatter for colorized console output.
-func colorFormatter() zerolog.Formatter {
+// callerFormatter returns a zerolog formatter that prints only the caller file basename.
+func callerFormatter() zerolog.Formatter {
+	return func(i any) string {
+		pathStr, ok := i.(string)
+		if !ok {
+			return "[unknown]"
+		}
+		return "[" + filepath.Base(pathStr) + "]"
+	}
+}
+
+// setupConsoleLogger configures the global zerolog logger for colorized console output.
+func setupConsoleLogger() {
+	// Set up global logger (as console)
+	mw := zerolog.MultiLevelWriter(consoleWriter())
+	log.Logger = zerolog.New(mw).With().Caller().Timestamp().Logger()
+}
+
+// levelFormatter returns a zerolog level formatter, support colorized console output.
+func levelFormatter() zerolog.Formatter {
 	return func(i any) string {
 		level, ok := i.(string)
 		if !ok {
 			return "[UNKNOWN]"
 		}
 
+		var label string
+		var ansiCode string
+
 		switch level {
 		case "trace":
-			return "\x1b[90m[TRACE]\x1b[0m"
+			label, ansiCode = "[TRACE]", "90"
 		case "debug":
-			return "\x1b[32m[DEBUG]\x1b[0m"
+			label, ansiCode = "[DEBUG]", "32"
 		case "info":
-			return "\x1b[34m[INFO ]\x1b[0m"
+			label, ansiCode = "[INFO ]", "34"
 		case "warn":
-			return "\x1b[33m[WARN ]\x1b[0m"
+			label, ansiCode = "[WARN ]", "33"
 		case "error":
-			return "\x1b[31m[ERROR]\x1b[0m"
+			label, ansiCode = "[ERROR]", "31"
 		case "panic":
-			return "\x1b[41m[PANIC]\x1b[0m"
-
+			label, ansiCode = "[PANIC]", "41"
 		default:
 			return "[" + level + "]"
 		}
+
+		return "\x1b[" + ansiCode + "m" + label + "\x1b[0m"
 	}
 }
