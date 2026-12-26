@@ -136,19 +136,19 @@ export default function AutomationView({ modalController }: Readonly<AutomationV
             {/* Action Group */}
             <ListGroup className="mb-3 w-75 mx-auto">
                 <AutomationActionItem
-                    title="Generate Comicinfo.xml"
-                    description="This will help you to auto generate ComicInfo.xml as possible. This will only add value if file is already exist."
-                    buttonText="Generate"
-                    disabled={state.directory.trim() === ""}
-                    onClick={startAutoGenerateComicinfo}
-                />
-
-                <AutomationActionItem
                     title="Format folder names"
                     description="Format all comic folder to standard name."
                     buttonText="Run"
                     disabled={state.directory.trim() === ""}
                     onClick={startFormatFolderNames}
+                />
+
+                <AutomationActionItem
+                    title="Generate Comicinfo.xml"
+                    description="This will help you to auto generate ComicInfo.xml as possible. This will only add value if file is already exist."
+                    buttonText="Generate"
+                    disabled={state.directory.trim() === ""}
+                    onClick={startAutoGenerateComicinfo}
                 />
             </ListGroup>
         </div>
