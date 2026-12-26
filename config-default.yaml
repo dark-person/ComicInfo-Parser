@@ -15,3 +15,6 @@ trash-bin:
 
 log:
   level:
+  file:
+    enabled: false
+    path:
