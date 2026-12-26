@@ -1,0 +1,9 @@
+# Wails generated bindings and build files
+frontend/bindings/** linguist-generated
+frontend/package.json.md5 linguist-generated
+build/windows/installer/wails_tools.nsh linguist-generated
+build/windows/nsis/wails_tools.nsh linguist-generated
+
+# Dependency lockfile
+go.sum linguist-generated
+frontend/package-lock.json linguist-generated
