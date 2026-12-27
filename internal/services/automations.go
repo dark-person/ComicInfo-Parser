@@ -3,7 +3,9 @@ package services
 import (
 	"io/fs"
 	"path/filepath"
+	"strings"
 
+	"github.com/dark-person/comicinfo-parser/internal/archive"
 	"github.com/dark-person/comicinfo-parser/internal/dircheck"
 	"github.com/dark-person/comicinfo-parser/internal/files"
 	"github.com/dark-person/comicinfo-parser/internal/formatter"
@@ -115,6 +117,35 @@ func (s *ComicService) FormatFoldersName(target string) AutomationResp {
 			Str("old path", folder).
 			Str("new path", finalPath).
 			Msg("folder formatted and renamed.")
+	}
+
+	return AutomationResp{ErrorMessage: ""}
+}
+
+// RenameCbzToZip will scan all .cbz files in the target directory by filepath.Walk,
+// and rename them to .zip files.
+func (s *ComicService) RenameCbzToZip(target string) AutomationResp {
+	err := filepath.Walk(target, func(path string, info fs.FileInfo, err error) error {
+		if err != nil {
+			return err
+		}
+
+		// Ignore directories and non-.cbz files
+		if info.IsDir() || !strings.EqualFold(filepath.Ext(path), ".cbz") {
+			return nil
+		}
+
+		if err := archive.RenameCbz(path); err != nil {
+			log.Warn().Err(err).Str("path", path).Msg("Failed to rename .cbz to .zip, skipped")
+			return nil
+		}
+
+		log.Trace().Str("path", path).Msg("cbz file renamed to zip.")
+		return nil
+	})
+
+	if err != nil {
+		return AutomationResp{ErrorMessage: err.Error()}
 	}
 
 	return AutomationResp{ErrorMessage: ""}

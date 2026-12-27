@@ -1,6 +1,7 @@
 package archive
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -83,4 +84,40 @@ func RenameZip(absPath string, opt RenameOption) error {
 
 	// Rename
 	return os.Rename(absPath, filepath.Join(wrappedDir, name+".cbz"))
+}
+
+// RenameCbz renames a .cbz file to .zip in the same directory.
+//
+// Error will return if it is not supported .cbz file, or .zip file is already exist.
+func RenameCbz(absPath string) error {
+	ext := filepath.Ext(absPath)
+	if !strings.EqualFold(ext, ".cbz") {
+		return fmt.Errorf("unsupported file extension %q: expected .cbz", ext)
+	}
+
+	// Try to load info in filesystem
+	info, err := os.Stat(absPath)
+	if err != nil {
+		return fmt.Errorf("stat source file %q: %w", absPath, err)
+	}
+
+	// Ensure it is not directory
+	if info.IsDir() {
+		return fmt.Errorf("path %q is a directory, expected a .cbz file", absPath)
+	}
+
+	destPath := strings.TrimSuffix(absPath, ext) + ".zip"
+
+	// Ensure destination file is not exist
+	if files.IsFileExist(destPath) {
+		return fmt.Errorf("destination file already exists: %q", destPath)
+	}
+
+	// Rename file
+	err = os.Rename(absPath, destPath)
+	if err != nil {
+		return fmt.Errorf("rename %q to %q: %w", absPath, destPath, err)
+	}
+
+	return nil
 }
