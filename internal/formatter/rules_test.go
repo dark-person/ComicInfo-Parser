@@ -126,3 +126,24 @@ func TestNormalizeBrackets(t *testing.T) {
 		})
 	}
 }
+
+func TestNormalizeWaveDash(t *testing.T) {
+	tests := []struct {
+		name  string
+		input string
+		want  string
+	}{
+		{name: "empty", input: "", want: ""},
+		{name: "ASCII tilde unchanged", input: "Title ~Subtitle~", want: "Title ~Subtitle~"},
+		{name: "no wave dash unchanged", input: "Title", want: "Title"},
+		{name: "wave dash", input: "Title〜Subtitle", want: "Title~Subtitle"},
+		{name: "fullwidth tilde", input: "Title～Subtitle", want: "Title~Subtitle"},
+		{name: "mixed wave dashes", input: "A〜B～C~D", want: "A~B~C~D"},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			assert.Equal(t, tt.want, NormalizeWaveDash(tt.input))
+		})
+	}
+}
