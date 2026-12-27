@@ -19,6 +19,7 @@ func Default() *Formatter {
 	f := New()
 	f.AddRules(
 		NormalizeBrackets,
+		NormalizeWaveDash,
 		SpaceBeforeOpenBracket,
 		SpaceAfterCloseBracket,
 		JoinClosingBrackets,

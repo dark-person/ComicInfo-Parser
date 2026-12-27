@@ -48,3 +48,13 @@ func NormalizeBrackets(input string) string {
 
 	return t
 }
+
+// NormalizeBrackets replaces CJK wave dash and fullwidth tilde with ASCII tilde '~'.
+func NormalizeWaveDash(input string) string {
+	t := input
+
+	t = strings.ReplaceAll(t, "〜", "~")
+	t = strings.ReplaceAll(t, "～", "~")
+
+	return t
+}
