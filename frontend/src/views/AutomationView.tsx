@@ -5,7 +5,7 @@ import FolderSelector from "@/components/FolderSelector";
 import { type ModalControl } from "@/controls/ModalControl";
 import ListGroup from "react-bootstrap/ListGroup";
 
-import { AutoGenerateXML, FormatFoldersName, GetComicFolder } from "@bindings/services/comicservice";
+import { AutoGenerateXML, FormatFoldersName, GetComicFolder, RenameCbzToZip } from "@bindings/services/comicservice";
 
 type AutomationActionItemProps = {
     /** Title of this action. Required. */
@@ -118,6 +118,33 @@ export default function AutomationView({ modalController }: Readonly<AutomationV
             });
     }
 
+    /** Start automation action to rename all .cbz files in the selected directory to .zip. */
+    function startRenameCbzToZip() {
+        if (state.directory.trim() === "") {
+            modalController.showErr("Please select a target folder first.");
+            return;
+        }
+
+        modalController.loading();
+
+        RenameCbzToZip(state.directory)
+            .then((resp) => {
+                console.log(JSON.stringify(resp, null, 4));
+
+                // Check if any error occur
+                if (resp.errorMessage !== "") {
+                    modalController.showErr(resp.errorMessage);
+                    return;
+                }
+
+                // Otherwise, show complete dialog
+                modalController.complete();
+            })
+            .catch((err) => {
+                modalController.showErr(err);
+            });
+    }
+
     return (
         <div id="Automation-Panel" className="mt-2 mx-5">
             <h5 className="mb-4">Automation</h5>
@@ -135,6 +162,14 @@ export default function AutomationView({ modalController }: Readonly<AutomationV
 
             {/* Action Group */}
             <ListGroup className="mb-3 w-75 mx-auto">
+                <AutomationActionItem
+                    title="Rename .cbz to .zip"
+                    description="Scan and rename all .cbz files in the selected directory to .zip."
+                    buttonText="Run"
+                    disabled={state.directory.trim() === ""}
+                    onClick={startRenameCbzToZip}
+                />
+
                 <AutomationActionItem
                     title="Format folder names"
                     description="Format all comic folder to standard name."

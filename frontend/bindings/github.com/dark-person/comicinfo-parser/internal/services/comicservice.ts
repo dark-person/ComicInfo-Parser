@@ -256,6 +256,16 @@ export function QuickExportKomga(inputDir: string): $CancellablePromise<string> 
 }
 
 /**
+ * RenameCbzToZip will scan all .cbz files in the target directory by filepath.Walk,
+ * and rename them to .zip files.
+ */
+export function RenameCbzToZip(target: string): $CancellablePromise<$models.AutomationResp> {
+    return $Call.ByID(1069234510, target).then(($result: any) => {
+        return $$createType0($result);
+    });
+}
+
+/**
  * RevealDatabaseFile opens Windows File Explorer and selects the database file.
  */
 export function RevealDatabaseFile(): $CancellablePromise<void> {
