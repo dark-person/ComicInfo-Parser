@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { Button } from "react-bootstrap";
+import ListGroup from "react-bootstrap/ListGroup";
 
 import FolderSelector from "@/components/FolderSelector";
 import { type ModalControl } from "@/controls/ModalControl";
-import ListGroup from "react-bootstrap/ListGroup";
-
+import type { AutomationResp } from "@bindings/services";
 import { AutoGenerateXML, FormatFoldersName, GetComicFolder, RenameCbzToZip } from "@bindings/services/comicservice";
+import type { CancellablePromise } from "@wailsio/runtime";
 
 type AutomationActionItemProps = {
     /** Title of this action. Required. */
@@ -16,16 +17,56 @@ type AutomationActionItemProps = {
     buttonText: string;
     /** Indicate this action is danger action, change button look if true. */
     isDanger?: boolean;
-    /** Indicate whether the action button is disabled. */
-    disabled?: boolean;
     /** Optional extra class name for button. */
     buttonClassName?: string;
-    /** Action when button is clicked. */
-    onClick?: () => void;
+
+    // ----------------------------------------
+    // Usage for wails function to typescript onclick
+
+    /** Modal State to control display which dialog. */
+    modalController: ModalControl;
+
+    /** Target directory path. */
+    targetDir: string;
+
+    /** Wails binding function for call automation job. */
+    wailsFunc: CancellablePromise<AutomationResp>;
 };
 
 /** Element for item in automation action list. */
 function AutomationActionItem(props: Readonly<AutomationActionItemProps>) {
+    function handleClick() {
+        // Ensure wails function is defined, otherwise do nothing
+        if (props.wailsFunc === undefined) {
+            return;
+        }
+
+        // Ensure directory is not empty
+        if (props.targetDir.trim() === "") {
+            props.modalController.showErr("Please select a target folder first.");
+            return;
+        }
+
+        props.modalController.loading();
+
+        props.wailsFunc
+            .then((resp) => {
+                console.log(JSON.stringify(resp, null, 4));
+
+                // Check if any error occur
+                if (resp.errorMessage !== "") {
+                    props.modalController.showErr(resp.errorMessage);
+                    return;
+                }
+
+                // Otherwise, show complete dialog
+                props.modalController.complete();
+            })
+            .catch((err) => {
+                props.modalController.showErr(err);
+            });
+    }
+
     return (
         <ListGroup.Item className="d-flex justify-content-between align-items-center">
             <div className="text-start me-2">
@@ -35,8 +76,8 @@ function AutomationActionItem(props: Readonly<AutomationActionItemProps>) {
             <Button
                 variant={props.isDanger ? "danger" : "outline-info"}
                 className={"text-nowrap " + (props.buttonClassName ?? "")}
-                disabled={props.disabled}
-                onClick={props.onClick}>
+                disabled={props.targetDir.trim() === ""}
+                onClick={handleClick}>
                 {props.buttonText ?? "run"}
             </Button>
         </ListGroup.Item>
@@ -66,85 +107,6 @@ export default function AutomationView({ modalController }: Readonly<AutomationV
         void GetComicFolder().then((dir: string) => setComicFolder(dir));
     }, []);
 
-    function startAutoGenerateComicinfo() {
-        if (state.directory.trim() === "") {
-            modalController.showErr("Please select a target folder first.");
-            return;
-        }
-
-        modalController.loading();
-
-        AutoGenerateXML(state.directory)
-            .then((resp) => {
-                console.log(JSON.stringify(resp, null, 4));
-
-                // Check if any error occur
-                if (resp.errorMessage !== "") {
-                    modalController.showErr(resp.errorMessage);
-                    return;
-                }
-
-                // Otherwise, show complete dialog
-                modalController.complete();
-            })
-            .catch((err) => {
-                modalController.showErr(err);
-            });
-    }
-
-    function startFormatFolderNames() {
-        if (state.directory.trim() === "") {
-            modalController.showErr("Please select a target folder first.");
-            return;
-        }
-
-        modalController.loading();
-
-        FormatFoldersName(state.directory)
-            .then((resp) => {
-                console.log(JSON.stringify(resp, null, 4));
-
-                // Check if any error occur
-                if (resp.errorMessage !== "") {
-                    modalController.showErr(resp.errorMessage);
-                    return;
-                }
-
-                // Otherwise, show complete dialog
-                modalController.complete();
-            })
-            .catch((err) => {
-                modalController.showErr(err);
-            });
-    }
-
-    /** Start automation action to rename all .cbz files in the selected directory to .zip. */
-    function startRenameCbzToZip() {
-        if (state.directory.trim() === "") {
-            modalController.showErr("Please select a target folder first.");
-            return;
-        }
-
-        modalController.loading();
-
-        RenameCbzToZip(state.directory)
-            .then((resp) => {
-                console.log(JSON.stringify(resp, null, 4));
-
-                // Check if any error occur
-                if (resp.errorMessage !== "") {
-                    modalController.showErr(resp.errorMessage);
-                    return;
-                }
-
-                // Otherwise, show complete dialog
-                modalController.complete();
-            })
-            .catch((err) => {
-                modalController.showErr(err);
-            });
-    }
-
     return (
         <div id="Automation-Panel" className="mt-2 mx-5">
             <h5 className="mb-4">Automation</h5>
@@ -166,24 +128,27 @@ export default function AutomationView({ modalController }: Readonly<AutomationV
                     title="Rename .cbz to .zip"
                     description="Scan and rename all .cbz files in the selected directory to .zip."
                     buttonText="Run"
-                    disabled={state.directory.trim() === ""}
-                    onClick={startRenameCbzToZip}
+                    modalController={modalController}
+                    targetDir={state.directory}
+                    wailsFunc={RenameCbzToZip(state.directory)}
                 />
 
                 <AutomationActionItem
                     title="Format folder names"
                     description="Format all comic folder to standard name."
                     buttonText="Run"
-                    disabled={state.directory.trim() === ""}
-                    onClick={startFormatFolderNames}
+                    modalController={modalController}
+                    targetDir={state.directory}
+                    wailsFunc={FormatFoldersName(state.directory)}
                 />
 
                 <AutomationActionItem
                     title="Generate Comicinfo.xml"
                     description="This will help you to auto generate ComicInfo.xml as possible. This will only add value if file is already exist."
                     buttonText="Generate"
-                    disabled={state.directory.trim() === ""}
-                    onClick={startAutoGenerateComicinfo}
+                    modalController={modalController}
+                    targetDir={state.directory}
+                    wailsFunc={AutoGenerateXML(state.directory)}
                 />
             </ListGroup>
         </div>
