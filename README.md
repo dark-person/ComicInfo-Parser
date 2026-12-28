@@ -159,6 +159,9 @@ Provide batch actions for all comic folders in the given directory:
     - Automatic numeric suffix (`-1`, `-2`, ...) for existing older to avoid overwriting existing folders.
 - **Generate `ComicInfo.xml`**: Auto generate `ComicInfo.xml` for all comic folders in the selected directory.
 - **Rename `.cbz` to `.zip`**: Scan and rename all `.cbz` files in the selected directory to `.zip`.
+- **Flatten folder structure**: Recursively find all valid comic folders and `.cbz` files in the selected directory and move them directly into the selected root directory.
+    - Existing comic folder name conflicts are resolved with a numeric suffix (`-1`, `-2`, ...).
+    - Non-comic folders, other files, and leftover empty directories are not removed.
 
 ![Automation](screenshots/automation.png)
 

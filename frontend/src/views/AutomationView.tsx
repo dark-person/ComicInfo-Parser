@@ -5,7 +5,13 @@ import ListGroup from "react-bootstrap/ListGroup";
 import FolderSelector from "@/components/FolderSelector";
 import { type ModalControl } from "@/controls/ModalControl";
 import type { AutomationResp } from "@bindings/services";
-import { AutoGenerateXML, FormatFoldersName, GetComicFolder, RenameCbzToZip } from "@bindings/services/comicservice";
+import {
+    AutoGenerateXML,
+    FlattenFolderStructure,
+    FormatFoldersName,
+    GetComicFolder,
+    RenameCbzToZip,
+} from "@bindings/services/comicservice";
 import type { CancellablePromise } from "@wailsio/runtime";
 
 type AutomationActionItemProps = {
@@ -153,6 +159,16 @@ export default function AutomationView({ modalController }: Readonly<AutomationV
                     modalController={modalController}
                     targetDir={state.directory}
                     wailsFunc={AutoGenerateXML}
+                />
+
+                <AutomationActionItem
+                    title="Flatten folder structure"
+                    description="Remove unnecessary nested layer in target folder."
+                    isDanger={true}
+                    buttonText="Run"
+                    modalController={modalController}
+                    targetDir={state.directory}
+                    wailsFunc={FlattenFolderStructure}
                 />
             </ListGroup>
         </div>
