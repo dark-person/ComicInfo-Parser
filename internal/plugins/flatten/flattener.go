@@ -48,8 +48,13 @@ func findValidComicFoldersOrCbz(target string) (comicFolders []string, cbzFiles 
 	return comicFolders, cbzFiles, nil
 }
 
+// FlattenFolderStructure recursively finds all valid comic folders and .cbz files
+// in target directory, and moves them directly into target directory.
+//
+// Comic folder name conflicts are resolved with numeric suffixes (-1, -2, ...).
+// Leftover empty directories, non-comic folders, and non-.cbz files are left in place.
 func FlattenFolderStructure(target string) error {
-	// Ensure target is an non-empty directory
+	// Ensure target is an existing directory
 	if !files.IsDirectoryExist(target) {
 		return fmt.Errorf("not a valid folder: %s", target)
 	}

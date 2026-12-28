@@ -152,6 +152,7 @@ func (s *ComicService) RenameCbzToZip(target string) AutomationResp {
 	return AutomationResp{ErrorMessage: ""}
 }
 
+// FlattenFolderStructure will remove all nested folder structure in given target directory.
 func (s *ComicService) FlattenFolderStructure(target string) AutomationResp {
 	err := flatten.FlattenFolderStructure(target)
 
