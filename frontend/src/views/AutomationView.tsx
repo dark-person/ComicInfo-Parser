@@ -70,7 +70,10 @@ function AutomationActionItem(props: Readonly<AutomationActionItemProps>) {
     return (
         <ListGroup.Item className="d-flex justify-content-between align-items-center">
             <div className="text-start me-2">
-                <h5 className="mb-2">{props.title}</h5>
+                <h5 className="mb-2">
+                    <span>{props.title}</span>
+                    <span className="text-danger ms-2">{props.isDanger ? "\u26A0\uFE0E" : ""}</span>
+                </h5>
                 <p className="mb-0 text-muted fw-light">{props.description}</p>
             </div>
             <Button
