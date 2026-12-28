@@ -8,7 +8,7 @@ import (
 	"github.com/dark-person/comicinfo-parser/internal/archive"
 	"github.com/dark-person/comicinfo-parser/internal/dircheck"
 	"github.com/dark-person/comicinfo-parser/internal/files"
-	"github.com/dark-person/comicinfo-parser/internal/formatter"
+	"github.com/dark-person/comicinfo-parser/internal/plugins/formatter"
 	"github.com/rs/zerolog/log"
 )
 
