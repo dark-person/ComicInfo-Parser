@@ -8,6 +8,7 @@ import (
 	"github.com/dark-person/comicinfo-parser/internal/archive"
 	"github.com/dark-person/comicinfo-parser/internal/dircheck"
 	"github.com/dark-person/comicinfo-parser/internal/files"
+	"github.com/dark-person/comicinfo-parser/internal/plugins/flatten"
 	"github.com/dark-person/comicinfo-parser/internal/plugins/formatter"
 	"github.com/rs/zerolog/log"
 )
@@ -143,6 +144,16 @@ func (s *ComicService) RenameCbzToZip(target string) AutomationResp {
 		log.Trace().Str("path", path).Msg("cbz file renamed to zip.")
 		return nil
 	})
+
+	if err != nil {
+		return AutomationResp{ErrorMessage: err.Error()}
+	}
+
+	return AutomationResp{ErrorMessage: ""}
+}
+
+func (s *ComicService) FlattenFolderStructure(target string) AutomationResp {
+	err := flatten.FlattenFolderStructure(target)
 
 	if err != nil {
 		return AutomationResp{ErrorMessage: err.Error()}

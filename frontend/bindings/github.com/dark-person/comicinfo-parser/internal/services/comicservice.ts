@@ -85,6 +85,12 @@ export function ExportXML(originalDir: string, c: comicinfo$0.ComicInfo | null):
     return $Call.ByID(3194352506, originalDir, c);
 }
 
+export function FlattenFolderStructure(target: string): $CancellablePromise<$models.AutomationResp> {
+    return $Call.ByID(3244678004, target).then(($result: any) => {
+        return $$createType0($result);
+    });
+}
+
 /**
  * FormatFoldersName will identify all comic folder by filepath.Walk,
  * and rename their folder name to standard format.
