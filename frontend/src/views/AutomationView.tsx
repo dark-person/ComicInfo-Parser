@@ -30,7 +30,7 @@ type AutomationActionItemProps = {
     targetDir: string;
 
     /** Wails binding function for call automation job. */
-    wailsFunc: CancellablePromise<AutomationResp>;
+    wailsFunc: (targetDir: string) => CancellablePromise<AutomationResp>;
 };
 
 /** Element for item in automation action list. */
@@ -49,7 +49,8 @@ function AutomationActionItem(props: Readonly<AutomationActionItemProps>) {
 
         props.modalController.loading();
 
-        props.wailsFunc
+        props
+            .wailsFunc(props.targetDir)
             .then((resp) => {
                 console.log(JSON.stringify(resp, null, 4));
 
@@ -133,7 +134,7 @@ export default function AutomationView({ modalController }: Readonly<AutomationV
                     buttonText="Run"
                     modalController={modalController}
                     targetDir={state.directory}
-                    wailsFunc={RenameCbzToZip(state.directory)}
+                    wailsFunc={RenameCbzToZip}
                 />
 
                 <AutomationActionItem
@@ -142,7 +143,7 @@ export default function AutomationView({ modalController }: Readonly<AutomationV
                     buttonText="Run"
                     modalController={modalController}
                     targetDir={state.directory}
-                    wailsFunc={FormatFoldersName(state.directory)}
+                    wailsFunc={FormatFoldersName}
                 />
 
                 <AutomationActionItem
@@ -151,7 +152,7 @@ export default function AutomationView({ modalController }: Readonly<AutomationV
                     buttonText="Generate"
                     modalController={modalController}
                     targetDir={state.directory}
-                    wailsFunc={AutoGenerateXML(state.directory)}
+                    wailsFunc={AutoGenerateXML}
                 />
             </ListGroup>
         </div>
