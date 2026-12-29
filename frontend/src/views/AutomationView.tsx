@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Button } from "react-bootstrap";
+import { Button, Card } from "react-bootstrap";
 import ListGroup from "react-bootstrap/ListGroup";
 
 import FolderSelector from "@/components/FolderSelector";
@@ -79,7 +79,7 @@ function AutomationActionItem(props: Readonly<AutomationActionItemProps>) {
             <div className="text-start me-2">
                 <h5 className="mb-2">
                     <span>{props.title}</span>
-                    <span className="text-danger ms-2">{props.isDanger ? "\u26A0\uFE0E" : ""}</span>
+                    {props.isDanger && <span className="text-danger ms-2">{"\u26A0\uFE0E"}</span>}
                 </h5>
                 <p className="mb-0 text-muted fw-light">{props.description}</p>
             </div>
@@ -133,44 +133,59 @@ export default function AutomationView({ modalController }: Readonly<AutomationV
             />
 
             {/* Action Group */}
-            <ListGroup className="mb-3 w-75 mx-auto">
-                <AutomationActionItem
-                    title="Rename .cbz to .zip"
-                    description="Scan and rename all .cbz files in the selected directory to .zip."
-                    buttonText="Run"
-                    modalController={modalController}
-                    targetDir={state.directory}
-                    wailsFunc={RenameCbzToZip}
-                />
+            <Card className="mb-3 w-75 mx-auto">
+                <Card.Header as="h5" className="text-start text-decoration-underline">
+                    Pre-Process
+                </Card.Header>
 
-                <AutomationActionItem
-                    title="Format folder names"
-                    description="Format all comic folder to standard name."
-                    buttonText="Run"
-                    modalController={modalController}
-                    targetDir={state.directory}
-                    wailsFunc={FormatFoldersName}
-                />
+                <ListGroup variant="flush">
+                    <AutomationActionItem
+                        title="Rename .cbz to .zip"
+                        description="Scan and rename all .cbz files in the selected directory to .zip."
+                        buttonText="Run"
+                        modalController={modalController}
+                        targetDir={state.directory}
+                        wailsFunc={RenameCbzToZip}
+                    />
 
-                <AutomationActionItem
-                    title="Generate Comicinfo.xml"
-                    description="This will help you to auto generate ComicInfo.xml as possible. This will only add value if file is already exist."
-                    buttonText="Generate"
-                    modalController={modalController}
-                    targetDir={state.directory}
-                    wailsFunc={AutoGenerateXML}
-                />
+                    <AutomationActionItem
+                        title="Format folder names"
+                        description="Format all comic folder to standard name."
+                        buttonText="Run"
+                        modalController={modalController}
+                        targetDir={state.directory}
+                        wailsFunc={FormatFoldersName}
+                    />
 
-                <AutomationActionItem
-                    title="Flatten folder structure"
-                    description="Remove unnecessary nested layer in target folder."
-                    isDanger={true}
-                    buttonText="Run"
-                    modalController={modalController}
-                    targetDir={state.directory}
-                    wailsFunc={FlattenFolderStructure}
-                />
-            </ListGroup>
+                    <AutomationActionItem
+                        title="Generate Comicinfo.xml"
+                        description="This will help you to auto generate ComicInfo.xml as possible. This will only add value if file is already exist."
+                        buttonText="Generate"
+                        modalController={modalController}
+                        targetDir={state.directory}
+                        wailsFunc={AutoGenerateXML}
+                    />
+                </ListGroup>
+            </Card>
+
+            <Card className="mb-3 w-75 mx-auto">
+                <Card.Header as="h5" className="text-start">
+                    <span className="text-decoration-underline">File System</span>
+                    <span className="text-danger ms-2">{"\u26A0\uFE0E"}</span>
+                </Card.Header>
+
+                <ListGroup variant="flush">
+                    <AutomationActionItem
+                        title="Flatten folder structure"
+                        description="Remove unnecessary nested layer in target folder."
+                        isDanger={true}
+                        buttonText="Run"
+                        modalController={modalController}
+                        targetDir={state.directory}
+                        wailsFunc={FlattenFolderStructure}
+                    />
+                </ListGroup>
+            </Card>
         </div>
     );
 }
