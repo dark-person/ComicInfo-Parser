@@ -108,3 +108,34 @@ export function ErrorModal({ show, errorMessage, disposeFunc }: Readonly<ErrorMo
         </Modal>
     );
 }
+
+type ConfirmModalProps = {
+    /** Indicate modal should be shown or not. */
+    show: boolean;
+    /** Handler when user click confirm button in modal. */
+    onConfirm: () => void;
+    /** Handler when user click cancel button in modal. */
+    onCancel: () => void;
+};
+
+/** A Modal for confirmation to danger action. */
+export function ConfirmModal({ show, onConfirm, onCancel }: Readonly<ConfirmModalProps>) {
+    return (
+        <Modal show={show} aria-labelledby="contained-modal-title-vcenter" backdrop="static" keyboard={false} centered>
+            <Modal.Header className="justify-content-center">
+                <Modal.Title id="contained-modal-title-vcenter">Warning</Modal.Title>
+            </Modal.Header>
+            <Modal.Body className="text-nowrap">
+                <p>This action is irreversible. Are you sure to continue?</p>
+            </Modal.Body>
+            <Modal.Footer className="justify-content-center">
+                <Button variant="danger" onClick={onConfirm}>
+                    Confirm
+                </Button>
+                <Button variant="secondary" onClick={onCancel}>
+                    Cancel
+                </Button>
+            </Modal.Footer>
+        </Modal>
+    );
+}
