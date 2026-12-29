@@ -18,13 +18,27 @@ func New() *Formatter {
 func Default() *Formatter {
 	f := New()
 	f.AddRules(
+		// Replace special character
 		NormalizeBrackets,
 		NormalizeWaveDash,
+
+		// Ensure space for bracket
 		SpaceBeforeOpenBracket,
 		SpaceAfterCloseBracket,
+
+		// Remove space
 		JoinClosingBrackets,
-		NoSpaceAroundBar,
 		NoDuplicateSpaceAndTrim,
+
+		// Remove empty bracket with trim
+		NoEmptyBrackets,
+		NoDuplicateSpaceAndTrim,
+
+		// Remove space
+		NoSpaceAroundBar,
+
+		// Safe Cleanup
+		Trim,
 	)
 	return f
 }

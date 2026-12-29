@@ -6,6 +6,27 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
+func TestTrim(t *testing.T) {
+	tests := []struct {
+		name  string
+		input string
+		want  string
+	}{
+		{name: "empty", input: "", want: ""},
+		{name: "only whitespace", input: " \t\n ", want: ""},
+		{name: "no surrounding whitespace", input: "Title", want: "Title"},
+		{name: "trims leading and trailing spaces", input: "  Title  ", want: "Title"},
+		{name: "trims mixed whitespace", input: "\t\n Title \t\n", want: "Title"},
+		{name: "preserves internal spaces", input: "  Title   Subtitle  ", want: "Title   Subtitle"},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			assert.Equal(t, tt.want, Trim(tt.input))
+		})
+	}
+}
+
 func TestNoDuplicateSpace(t *testing.T) {
 	tests := []struct {
 		name  string
@@ -22,6 +43,28 @@ func TestNoDuplicateSpace(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			assert.Equal(t, tt.want, NoDuplicateSpaceAndTrim(tt.input))
+		})
+	}
+}
+
+func TestNoEmptyBrackets(t *testing.T) {
+	tests := []struct {
+		name  string
+		input string
+		want  string
+	}{
+		{name: "empty", input: "", want: ""},
+		{name: "no brackets", input: "Title", want: "Title"},
+		{name: "removes empty square brackets", input: "Title[]", want: "Title"},
+		{name: "removes empty round brackets", input: "Title()", want: "Title"},
+		{name: "removes brackets containing a space", input: "Title[ ]()", want: "Title"},
+		{name: "removes multiple empty brackets", input: "A[] B() C[ ] D( )", want: "A B C D"},
+		{name: "preserves non-empty brackets", input: "Title[tag] (info)", want: "Title[tag] (info)"},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			assert.Equal(t, tt.want, NoEmptyBrackets(tt.input))
 		})
 	}
 }

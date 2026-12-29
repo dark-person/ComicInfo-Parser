@@ -2,10 +2,28 @@ package formatter
 
 import "strings"
 
+// Trim will remove all leading/trailing space.
+// This rule is act as safety measure to cleanup, and SHOULD place in last rule in formatter.
+func Trim(input string) string {
+	return strings.TrimSpace(input)
+}
+
 // NoDuplicateSpaceAndTrim collapses runs of whitespace into a single ASCII space
 // and removes leading and trailing whitespace.
 func NoDuplicateSpaceAndTrim(input string) string {
 	return strings.Join(strings.Fields(input), " ")
+}
+
+// NoEmptyBrackets will remove all bracket that has actually no content inside.
+func NoEmptyBrackets(input string) string {
+	t := input
+
+	t = strings.ReplaceAll(t, "[]", "")
+	t = strings.ReplaceAll(t, "()", "")
+	t = strings.ReplaceAll(t, "[ ]", "")
+	t = strings.ReplaceAll(t, "( )", "")
+
+	return t
 }
 
 // SpaceBeforeOpenBracket inserts a space before every '[' and '(' character.

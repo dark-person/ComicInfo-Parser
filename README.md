@@ -156,6 +156,7 @@ Provide batch actions for all comic folders in the given directory:
     - Join `) ]` into `)]`
     - Remove spaces around the full-width vertical bar (`｜`)
     - Collapse duplicate whitespace into a single space and trim leading/trailing spaces
+    - Remove empty brackets (`[]`, `()`)
     - Automatic numeric suffix (`-1`, `-2`, ...) for existing older to avoid overwriting existing folders.
 - **Generate `ComicInfo.xml`**: Auto generate `ComicInfo.xml` for all comic folders in the selected directory.
 - **Rename `.cbz` to `.zip`**: Scan and rename all `.cbz` files in the selected directory to `.zip`.
