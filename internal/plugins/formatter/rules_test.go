@@ -6,6 +6,27 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
+func TestTrim(t *testing.T) {
+	tests := []struct {
+		name  string
+		input string
+		want  string
+	}{
+		{name: "empty", input: "", want: ""},
+		{name: "only whitespace", input: " \t\n ", want: ""},
+		{name: "no surrounding whitespace", input: "Title", want: "Title"},
+		{name: "trims leading and trailing spaces", input: "  Title  ", want: "Title"},
+		{name: "trims mixed whitespace", input: "\t\n Title \t\n", want: "Title"},
+		{name: "preserves internal spaces", input: "  Title   Subtitle  ", want: "Title   Subtitle"},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			assert.Equal(t, tt.want, Trim(tt.input))
+		})
+	}
+}
+
 func TestNoDuplicateSpace(t *testing.T) {
 	tests := []struct {
 		name  string

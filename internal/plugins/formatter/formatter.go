@@ -26,6 +26,7 @@ func Default() *Formatter {
 		NoSpaceAroundBar,
 		NoDuplicateSpaceAndTrim,
 		NoEmptyBrackets,
+		Trim,
 	)
 	return f
 }

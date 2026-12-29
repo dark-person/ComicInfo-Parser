@@ -2,6 +2,12 @@ package formatter
 
 import "strings"
 
+// Trim will remove all leading/trailing space.
+// This rule is act as safety measure to cleanup, and SHOULD place in last rule in formatter.
+func Trim(input string) string {
+	return strings.TrimSpace(input)
+}
+
 // NoDuplicateSpaceAndTrim collapses runs of whitespace into a single ASCII space
 // and removes leading and trailing whitespace.
 func NoDuplicateSpaceAndTrim(input string) string {
