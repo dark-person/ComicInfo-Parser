@@ -81,9 +81,9 @@ func TestDefault(t *testing.T) {
 			want:  "Title (Alt)｜Subtitle",
 		},
 		{
-			name:  "leaves one space before fullwidth bar when closing paren already had a space",
+			name:  "removes spaces around fullwidth bar when closing paren already had a space",
 			input: "Title (Alt) ｜ Subtitle",
-			want:  "Title (Alt) ｜Subtitle",
+			want:  "Title (Alt)｜Subtitle",
 		},
 		{
 			name:  "collapses duplicate whitespace and trims",
@@ -94,6 +94,31 @@ func TestDefault(t *testing.T) {
 			name:  "combined real-world folder name",
 			input: "【Circle (Artist)】Title(CH)｜Subtitle［DL］",
 			want:  "[Circle (Artist)] Title (CH)｜Subtitle [DL]",
+		},
+		{
+			name:  "removes empty brackets and trims trailing space",
+			input: "  Title 【】 (   )  ",
+			want:  "Title",
+		},
+		{
+			name:  "removes empty square and round brackets",
+			input: "Title[]()",
+			want:  "Title",
+		},
+		{
+			name:  "collapses double space after removing middle empty brackets",
+			input: "Title [] Subtitle",
+			want:  "Title Subtitle",
+		},
+		{
+			name:  "removes space before fullwidth bar after removing empty brackets",
+			input: "Title []｜Subtitle",
+			want:  "Title｜Subtitle",
+		},
+		{
+			name:  "removes space after fullwidth bar after removing empty brackets",
+			input: "Title｜[]Subtitle",
+			want:  "Title｜Subtitle",
 		},
 	}
 
