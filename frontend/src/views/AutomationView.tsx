@@ -3,6 +3,7 @@ import { Button, Card } from "react-bootstrap";
 import ListGroup from "react-bootstrap/ListGroup";
 
 import FolderSelector from "@/components/FolderSelector";
+import { ConfirmModal } from "@/components/modal";
 import { type ModalControl } from "@/controls/ModalControl";
 import type { AutomationResp } from "@bindings/services";
 import {
@@ -14,6 +15,9 @@ import {
 } from "@bindings/services/comicservice";
 import type { CancellablePromise } from "@wailsio/runtime";
 
+/** Callback representing a dangerous action to run after confirmation. */
+type DangerousFunction = () => void;
+
 type AutomationActionItemProps = {
     /** Title of this action. Required. */
     title: string;
@@ -21,8 +25,6 @@ type AutomationActionItemProps = {
     description: string;
     /** Text of action button. Required. */
     buttonText: string;
-    /** Indicate this action is danger action, change button look if true. */
-    isDanger?: boolean;
     /** Optional extra class name for button. */
     buttonClassName?: string;
 
@@ -31,6 +33,9 @@ type AutomationActionItemProps = {
 
     /** Modal State to control display which dialog. */
     modalController: ModalControl;
+
+    /** Request confirmation before running the action. When provided, marks the action as dangerous. */
+    onRequestConfirm?: (action: DangerousFunction) => void;
 
     /** Target directory path. */
     targetDir: string;
@@ -41,6 +46,8 @@ type AutomationActionItemProps = {
 
 /** Element for item in automation action list. */
 function AutomationActionItem(props: Readonly<AutomationActionItemProps>) {
+    const isDanger = props.onRequestConfirm !== undefined;
+
     function handleClick() {
         // Ensure wails function is defined, otherwise do nothing
         if (props.wailsFunc === undefined) {
@@ -53,6 +60,16 @@ function AutomationActionItem(props: Readonly<AutomationActionItemProps>) {
             return;
         }
 
+        // Defer execution to the confirmation modal for dangerous actions
+        if (props.onRequestConfirm) {
+            props.onRequestConfirm(runAction);
+            return;
+        }
+
+        runAction();
+    }
+
+    function runAction() {
         props.modalController.loading();
 
         props
@@ -79,12 +96,12 @@ function AutomationActionItem(props: Readonly<AutomationActionItemProps>) {
             <div className="text-start me-2">
                 <h5 className="mb-2">
                     <span>{props.title}</span>
-                    {props.isDanger && <span className="text-danger ms-2">{"\u26A0\uFE0E"}</span>}
+                    {isDanger && <span className="text-danger ms-2">{"\u26A0\uFE0E"}</span>}
                 </h5>
                 <p className="mb-0 text-muted fw-light">{props.description}</p>
             </div>
             <Button
-                variant={props.isDanger ? "danger" : "outline-info"}
+                variant={isDanger ? "danger" : "outline-info"}
                 className={"text-nowrap " + (props.buttonClassName ?? "")}
                 disabled={props.targetDir.trim() === ""}
                 onClick={handleClick}>
@@ -113,9 +130,21 @@ export default function AutomationView({ modalController }: Readonly<AutomationV
         directory: "",
     });
 
+    const [pendingFunc, setPendingFunc] = useState<DangerousFunction | null>(null);
+
     useEffect(() => {
         void GetComicFolder().then((dir: string) => setComicFolder(dir));
     }, []);
+
+    /**
+     * Function for dangerous action, asking confirmation from user before process.
+     * This will store a dangerous action as pending so the confirmation modal opens before it runs.
+     *
+     * @param func the dangerous function that will be run after the user confirms
+     */
+    function requestConfirmInParent(func: DangerousFunction) {
+        setPendingFunc(() => func);
+    }
 
     return (
         <div id="Automation-Panel" className="mt-2 mx-5">
@@ -178,7 +207,7 @@ export default function AutomationView({ modalController }: Readonly<AutomationV
                     <AutomationActionItem
                         title="Flatten folder structure"
                         description="Remove unnecessary nested layer in target folder."
-                        isDanger={true}
+                        onRequestConfirm={requestConfirmInParent}
                         buttonText="Run"
                         modalController={modalController}
                         targetDir={state.directory}
@@ -186,6 +215,16 @@ export default function AutomationView({ modalController }: Readonly<AutomationV
                     />
                 </ListGroup>
             </Card>
+
+            <ConfirmModal
+                show={pendingFunc !== null}
+                onConfirm={() => {
+                    const func = pendingFunc; // Capture reference before clearing state
+                    setPendingFunc(null); // Close modal
+                    func?.(); // Run confirmed action
+                }}
+                onCancel={() => setPendingFunc(null)}
+            />
         </div>
     );
 }
