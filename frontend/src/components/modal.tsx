@@ -118,7 +118,7 @@ type ConfirmModalProps = {
     onCancel: () => void;
 };
 
-/** A Modal for confirmation to danger action. */
+/** Confirmation modal shown before executing a dangerous action. */
 export function ConfirmModal({ show, onConfirm, onCancel }: Readonly<ConfirmModalProps>) {
     return (
         <Modal show={show} aria-labelledby="contained-modal-title-vcenter" backdrop="static" keyboard={false} centered>

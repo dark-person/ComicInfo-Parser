@@ -15,7 +15,7 @@ import {
 } from "@bindings/services/comicservice";
 import type { CancellablePromise } from "@wailsio/runtime";
 
-/** Function that consider as danger action. */
+/** Callback representing a dangerous action to run after confirmation. */
 type DangerousFunction = () => void;
 
 type AutomationActionItemProps = {
@@ -60,7 +60,7 @@ function AutomationActionItem(props: Readonly<AutomationActionItemProps>) {
             return;
         }
 
-        // Pass execute action part to modal if it is danger action
+        // Defer execution to the confirmation modal for dangerous actions
         if (props.onRequestConfirm) {
             props.onRequestConfirm(runAction);
             return;
@@ -138,9 +138,9 @@ export default function AutomationView({ modalController }: Readonly<AutomationV
 
     /**
      * Function for dangerous action, asking confirmation from user before process.
-     * By calling this function, the confirm modal will automatically show.
+     * This will store a dangerous action as pending so the confirmation modal opens before it runs.
      *
-     * @param func the dangerous function that will be run
+     * @param func the dangerous function that will be run after the user confirms
      */
     function requestConfirmInParent(func: DangerousFunction) {
         setPendingFunc(() => func);
@@ -219,9 +219,9 @@ export default function AutomationView({ modalController }: Readonly<AutomationV
             <ConfirmModal
                 show={pendingFunc !== null}
                 onConfirm={() => {
-                    const func = pendingFunc; // Load function to memory first
-                    setPendingFunc(null); // Reset
-                    func?.(); // Call function
+                    const func = pendingFunc; // Capture reference before clearing state
+                    setPendingFunc(null); // Close modal
+                    func?.(); // Run confirmed action
                 }}
                 onCancel={() => setPendingFunc(null)}
             />
