@@ -26,6 +26,28 @@ func TestNoDuplicateSpace(t *testing.T) {
 	}
 }
 
+func TestNoEmptyBrackets(t *testing.T) {
+	tests := []struct {
+		name  string
+		input string
+		want  string
+	}{
+		{name: "empty", input: "", want: ""},
+		{name: "no brackets", input: "Title", want: "Title"},
+		{name: "removes empty square brackets", input: "Title[]", want: "Title"},
+		{name: "removes empty round brackets", input: "Title()", want: "Title"},
+		{name: "removes brackets containing a space", input: "Title[ ]()", want: "Title"},
+		{name: "removes multiple empty brackets", input: "A[] B() C[ ] D( )", want: "A B C D"},
+		{name: "preserves non-empty brackets", input: "Title[tag] (info)", want: "Title[tag] (info)"},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			assert.Equal(t, tt.want, NoEmptyBrackets(tt.input))
+		})
+	}
+}
+
 func TestSpaceBeforeOpenBracket(t *testing.T) {
 	tests := []struct {
 		name  string

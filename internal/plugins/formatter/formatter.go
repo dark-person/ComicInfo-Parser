@@ -25,6 +25,7 @@ func Default() *Formatter {
 		JoinClosingBrackets,
 		NoSpaceAroundBar,
 		NoDuplicateSpaceAndTrim,
+		NoEmptyBrackets,
 	)
 	return f
 }

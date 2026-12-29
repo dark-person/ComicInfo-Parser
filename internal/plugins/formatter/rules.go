@@ -8,6 +8,18 @@ func NoDuplicateSpaceAndTrim(input string) string {
 	return strings.Join(strings.Fields(input), " ")
 }
 
+// NoEmptyBrackets will remove all bracket that has actually no content inside.
+func NoEmptyBrackets(input string) string {
+	t := input
+
+	t = strings.ReplaceAll(t, "[]", "")
+	t = strings.ReplaceAll(t, "()", "")
+	t = strings.ReplaceAll(t, "[ ]", "")
+	t = strings.ReplaceAll(t, "( )", "")
+
+	return t
+}
+
 // SpaceBeforeOpenBracket inserts a space before every '[' and '(' character.
 func SpaceBeforeOpenBracket(input string) string {
 	t := strings.ReplaceAll(input, "[", " [")
