@@ -8,6 +8,7 @@ import { type ModalControl } from "@/controls/ModalControl";
 import type { AutomationResp } from "@bindings/services";
 import {
     AutoGenerateXML,
+    DeleteEmptyDirectories,
     FlattenFolderStructure,
     FormatFoldersName,
     GetComicFolder,
@@ -212,6 +213,16 @@ export default function AutomationView({ modalController }: Readonly<AutomationV
                         modalController={modalController}
                         targetDir={state.directory}
                         wailsFunc={FlattenFolderStructure}
+                    />
+
+                    <AutomationActionItem
+                        title="Delete empty folders"
+                        description="Delete all empty folders in the target folder, including the target folder itself if it becomes empty."
+                        onRequestConfirm={requestConfirmInParent}
+                        buttonText="Delete"
+                        modalController={modalController}
+                        targetDir={state.directory}
+                        wailsFunc={DeleteEmptyDirectories}
                     />
                 </ListGroup>
             </Card>

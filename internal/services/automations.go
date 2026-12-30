@@ -162,3 +162,15 @@ func (s *ComicService) FlattenFolderStructure(target string) AutomationResp {
 
 	return AutomationResp{ErrorMessage: ""}
 }
+
+// DeleteEmptyDirectories will remove all empty folders in given target directory,
+// including the target directory itself if it becomes empty.
+func (s *ComicService) DeleteEmptyDirectories(target string) AutomationResp {
+	err := files.DeleteEmptyDirectories(target)
+
+	if err != nil {
+		return AutomationResp{ErrorMessage: err.Error()}
+	}
+
+	return AutomationResp{ErrorMessage: ""}
+}
