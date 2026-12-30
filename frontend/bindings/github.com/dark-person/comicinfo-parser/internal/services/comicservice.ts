@@ -38,6 +38,16 @@ export function AutoGenerateXML(target: string): $CancellablePromise<$models.Aut
 }
 
 /**
+ * DeleteEmptyDirectories will remove all empty folders in given target directory,
+ * including the target directory itself if it becomes empty.
+ */
+export function DeleteEmptyDirectories(target: string): $CancellablePromise<$models.AutomationResp> {
+    return $Call.ByID(2946139856, target).then(($result: any) => {
+        return $$createType0($result);
+    });
+}
+
+/**
  * Export the .cbz (contains images & comicInfo) file ONLY to destination.
  * 
  * If the process success, then function will output empty string.

@@ -163,6 +163,7 @@ Provide batch actions for all comic folders in the given directory:
 - **Flatten folder structure**: Recursively find all valid comic folders and `.cbz` files in the selected directory and move them directly into the selected root directory.
     - Existing comic folder name conflicts are resolved with a numeric suffix (`-1`, `-2`, ...).
     - Non-comic folders, other files, and leftover empty directories are not removed.
+- **Delete empty folders**: Iteratively delete all empty directories within the selected directory (include nested empty folders or target directory).
 
 ![Automation](screenshots/automation.png)
 
