@@ -21,6 +21,8 @@ interface DataTableProps<DataT> {
     searchBarRightSlot?: ReactNode;
     /** Data for past inputted value in database. */
     data: DataT[];
+    /** Optional handler invoked when a row is double-clicked. */
+    onRowDoubleClick?: (row: DataT) => void;
 }
 
 /** Reusable searchable, paginated data table component. */
@@ -30,6 +32,7 @@ export default function DataTable<DataT>({
     tableClassName,
     searchBarRightSlot,
     data,
+    onRowDoubleClick,
 }: Readonly<DataTableProps<DataT>>) {
     const [globalFilter, setGlobalFilter] = useState("");
 
@@ -77,7 +80,11 @@ export default function DataTable<DataT>({
                 <tbody>
                     {table.getRowModel().rows?.length ? (
                         table.getRowModel().rows.map((row) => (
-                            <tr key={row.id} data-state={row.getIsSelected() && "selected"} className="text-start">
+                            <tr
+                                key={row.id}
+                                data-state={row.getIsSelected() && "selected"}
+                                className="text-start"
+                                onDoubleClick={() => onRowDoubleClick?.(row.original)}>
                                 {row.getVisibleCells().map((cell) => (
                                     <td key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>
                                 ))}
