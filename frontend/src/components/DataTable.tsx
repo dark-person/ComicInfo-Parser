@@ -6,6 +6,7 @@ import {
     getPaginationRowModel,
     useReactTable,
 } from "@tanstack/react-table";
+import type { ReactNode } from "react";
 import { useState } from "react";
 import { Button, Form, Table } from "react-bootstrap";
 
@@ -14,12 +15,22 @@ interface DataTableProps<DataT> {
     columns: ColumnDef<DataT>[];
     /** Custom headers for data table. */
     headerClassName?: string[];
+    /** Additional classes for the table element. */
+    tableClassName?: string;
+    /** Optional action displayed beside the search field. */
+    searchBarRightSlot?: ReactNode;
     /** Data for past inputted value in database. */
     data: DataT[];
 }
 
-/** Data table for autofill value, which is values that inputted once. */
-export default function DataTable<DataT>({ columns, headerClassName, data }: Readonly<DataTableProps<DataT>>) {
+/** Reusable searchable, paginated data table component. */
+export default function DataTable<DataT>({
+    columns,
+    headerClassName,
+    tableClassName,
+    searchBarRightSlot,
+    data,
+}: Readonly<DataTableProps<DataT>>) {
     const [globalFilter, setGlobalFilter] = useState("");
 
     const table = useReactTable({
@@ -35,15 +46,17 @@ export default function DataTable<DataT>({ columns, headerClassName, data }: Rea
 
     return (
         <>
-            <div className="pb-4">
+            <div className="pb-4 d-flex align-items-center gap-2">
                 <Form.Control
+                    className="flex-grow-1"
                     value={table.getState().globalFilter}
                     onChange={(e) => table.setGlobalFilter(String(e.target.value))}
                     placeholder="Search..."
                 />
+                {searchBarRightSlot}
             </div>
 
-            <Table striped bordered hover variant="dark">
+            <Table striped bordered hover variant="dark" className={tableClassName}>
                 <thead>
                     {table.getHeaderGroups().map((headerGroup) => (
                         <tr key={headerGroup.id} className="text-start">
