@@ -1,0 +1,19 @@
+.unwanted-words-modal {
+    width: 80vw;
+    max-width: 80vw;
+    height: 90vh;
+}
+
+.unwanted-words-modal .modal-content {
+    height: 100%;
+}
+
+.unwanted-words-modal .modal-body {
+    overflow-y: auto;
+}
+
+.unwanted-words-table th:first-child,
+.unwanted-words-table td:first-child {
+    width: 1%;
+    white-space: nowrap;
+}
