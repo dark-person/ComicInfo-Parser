@@ -48,6 +48,15 @@ export function DeleteEmptyDirectories(target: string): $CancellablePromise<$mod
 }
 
 /**
+ * DeleteUnwantedWord removes the specified unwanted folder word from the database.
+ * 
+ * Returns an empty string on success, or an error message if the database delete fails.
+ */
+export function DeleteUnwantedWord(word: string): $CancellablePromise<string> {
+    return $Call.ByID(3173858116, word);
+}
+
+/**
  * Export the .cbz (contains images & comicInfo) file ONLY to destination.
  * 
  * If the process success, then function will output empty string.
@@ -96,6 +105,18 @@ export function ExportXML(originalDir: string, c: comicinfo$0.ComicInfo | null):
 }
 
 /**
+ * FindAllUnwantedWords retrieves all unwanted folder words from the database,
+ * ordered alphabetically.
+ * 
+ * On failure, UnwantedWords is nil and ErrorMsg contains the error message.
+ */
+export function FindAllUnwantedWords(): $CancellablePromise<$models.UnwantedWordsResp> {
+    return $Call.ByID(3391527916).then(($result: any) => {
+        return $$createType1($result);
+    });
+}
+
+/**
  * FlattenFolderStructure will remove all nested folder structure in given target directory.
  */
 export function FlattenFolderStructure(target: string): $CancellablePromise<$models.AutomationResp> {
@@ -119,7 +140,7 @@ export function FormatFoldersName(target: string): $CancellablePromise<$models.A
  */
 export function GetAllAutofillWord(): $CancellablePromise<store$0.AutofillWord[]> {
     return $Call.ByID(3814231734).then(($result: any) => {
-        return $$createType2($result);
+        return $$createType3($result);
     });
 }
 
@@ -128,7 +149,7 @@ export function GetAllAutofillWord(): $CancellablePromise<store$0.AutofillWord[]
  */
 export function GetAllCharactersInput(): $CancellablePromise<$models.HistoryResp> {
     return $Call.ByID(488454028).then(($result: any) => {
-        return $$createType3($result);
+        return $$createType4($result);
     });
 }
 
@@ -137,7 +158,7 @@ export function GetAllCharactersInput(): $CancellablePromise<$models.HistoryResp
  */
 export function GetAllGenreInput(): $CancellablePromise<$models.HistoryResp> {
     return $Call.ByID(1221561425).then(($result: any) => {
-        return $$createType3($result);
+        return $$createType4($result);
     });
 }
 
@@ -146,7 +167,7 @@ export function GetAllGenreInput(): $CancellablePromise<$models.HistoryResp> {
  */
 export function GetAllLocationsInput(): $CancellablePromise<$models.HistoryResp> {
     return $Call.ByID(3701407892).then(($result: any) => {
-        return $$createType3($result);
+        return $$createType4($result);
     });
 }
 
@@ -155,7 +176,7 @@ export function GetAllLocationsInput(): $CancellablePromise<$models.HistoryResp>
  */
 export function GetAllPublisherInput(): $CancellablePromise<$models.HistoryResp> {
     return $Call.ByID(2644616864).then(($result: any) => {
-        return $$createType3($result);
+        return $$createType4($result);
     });
 }
 
@@ -164,7 +185,7 @@ export function GetAllPublisherInput(): $CancellablePromise<$models.HistoryResp>
  */
 export function GetAllTagInput(): $CancellablePromise<$models.HistoryResp> {
     return $Call.ByID(4230540944).then(($result: any) => {
-        return $$createType3($result);
+        return $$createType4($result);
     });
 }
 
@@ -173,7 +194,7 @@ export function GetAllTagInput(): $CancellablePromise<$models.HistoryResp> {
  */
 export function GetAllTeamsInput(): $CancellablePromise<$models.HistoryResp> {
     return $Call.ByID(1499681526).then(($result: any) => {
-        return $$createType3($result);
+        return $$createType4($result);
     });
 }
 
@@ -193,7 +214,7 @@ export function GetComicFolder(): $CancellablePromise<string> {
  */
 export function GetComicInfo(folder: string): $CancellablePromise<$models.ComicInfoResponse> {
     return $Call.ByID(973440682, folder).then(($result: any) => {
-        return $$createType4($result);
+        return $$createType5($result);
     });
 }
 
@@ -205,7 +226,7 @@ export function GetComicInfo(folder: string): $CancellablePromise<$models.ComicI
  */
 export function GetComicInfoWithRootFolder(rootFolder: string, targetFolder: string): $CancellablePromise<$models.ComicInfoResponse> {
     return $Call.ByID(2996541098, rootFolder, targetFolder).then(($result: any) => {
-        return $$createType4($result);
+        return $$createType5($result);
     });
 }
 
@@ -228,7 +249,7 @@ export function GetDefaultOutputDirectory(inputDir: string): $CancellablePromise
  */
 export function GetDirectory(dir: string): $CancellablePromise<$models.DirectoryResp> {
     return $Call.ByID(1982593624, dir).then(($result: any) => {
-        return $$createType5($result);
+        return $$createType6($result);
     });
 }
 
@@ -237,11 +258,20 @@ export function InitDatabase(): $CancellablePromise<void> {
 }
 
 /**
+ * InsertUnwantedWord adds a new unwanted folder word to the database.
+ * 
+ * Returns an empty string on success, or an error message if any.
+ */
+export function InsertUnwantedWord(word: string): $CancellablePromise<string> {
+    return $Call.ByID(4110439102, word);
+}
+
+/**
  * LoadSessionData will get session data that will be used in frontend for whole application session.
  */
 export function LoadSessionData(): $CancellablePromise<definitions$0.SessionData> {
     return $Call.ByID(2457233093).then(($result: any) => {
-        return $$createType6($result);
+        return $$createType7($result);
     });
 }
 
@@ -312,9 +342,10 @@ export function SetApp(app: application$0.App | null): $CancellablePromise<void>
 
 // Private type creation functions
 const $$createType0 = $models.AutomationResp.createFrom;
-const $$createType1 = store$0.AutofillWord.createFrom;
-const $$createType2 = $Create.Array($$createType1);
-const $$createType3 = $models.HistoryResp.createFrom;
-const $$createType4 = $models.ComicInfoResponse.createFrom;
-const $$createType5 = $models.DirectoryResp.createFrom;
-const $$createType6 = definitions$0.SessionData.createFrom;
+const $$createType1 = $models.UnwantedWordsResp.createFrom;
+const $$createType2 = store$0.AutofillWord.createFrom;
+const $$createType3 = $Create.Array($$createType2);
+const $$createType4 = $models.HistoryResp.createFrom;
+const $$createType5 = $models.ComicInfoResponse.createFrom;
+const $$createType6 = $models.DirectoryResp.createFrom;
+const $$createType7 = definitions$0.SessionData.createFrom;

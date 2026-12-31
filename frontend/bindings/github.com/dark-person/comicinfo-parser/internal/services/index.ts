@@ -10,5 +10,6 @@ export {
     AutomationResp,
     ComicInfoResponse,
     DirectoryResp,
-    HistoryResp
+    HistoryResp,
+    UnwantedWordsResp
 } from "./models.js";
