@@ -126,6 +126,39 @@ export class HistoryResp {
     }
 }
 
+/**
+ * UnwantedWordsResp represents the response payload sent to the frontend
+ * containing unwanted folder words or an error message if retrieval fails.
+ */
+export class UnwantedWordsResp {
+    "UnwantedWords": string[];
+    "ErrorMsg": string;
+
+    /** Creates a new UnwantedWordsResp instance. */
+    constructor($$source: Partial<UnwantedWordsResp> = {}) {
+        if (!("UnwantedWords" in $$source)) {
+            this["UnwantedWords"] = [];
+        }
+        if (!("ErrorMsg" in $$source)) {
+            this["ErrorMsg"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new UnwantedWordsResp instance from a string or object.
+     */
+    static createFrom($$source: any = {}): UnwantedWordsResp {
+        const $$createField0_0 = $$createType2;
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        if ("UnwantedWords" in $$parsedSource) {
+            $$parsedSource["UnwantedWords"] = $$createField0_0($$parsedSource["UnwantedWords"]);
+        }
+        return new UnwantedWordsResp($$parsedSource as Partial<UnwantedWordsResp>);
+    }
+}
+
 // Private type creation functions
 const $$createType0 = comicinfo$0.ComicInfo.createFrom;
 const $$createType1 = $Create.Nullable($$createType0);
