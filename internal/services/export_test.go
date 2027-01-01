@@ -10,7 +10,9 @@ import (
 	"github.com/dark-person/comicinfo-parser/internal/assets"
 	"github.com/dark-person/comicinfo-parser/internal/comicinfo"
 	"github.com/dark-person/comicinfo-parser/internal/config"
+	"github.com/dark-person/comicinfo-parser/internal/store"
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 // Test `TestQuickExportKomga` function in `app`.
@@ -334,6 +336,39 @@ func TestSoftDelete(t *testing.T) {
 
 	// Close database file
 	app.DB.Close()
+}
+
+func TestSuggestCustomWrapFolderName(t *testing.T) {
+	t.Run("prunes unwanted words from basename", func(t *testing.T) {
+		db := assets.DefaultDB(filepath.Join(t.TempDir(), "suggest.db"))
+		require.NoError(t, db.Connect())
+		t.Cleanup(func() {
+			_ = db.Close()
+		})
+
+		_, err := db.Migrate()
+		require.NoError(t, err)
+		require.NoError(t, store.InsertUnwantedWord(db, "DRAFT"))
+		require.NoError(t, store.InsertUnwantedWord(db, "TEMP"))
+
+		service := NewComicServiceWithDefaultConfig(db)
+		input := filepath.Join("parent", "DRAFT", "Project  DRAFT   2026  [TEMP]")
+
+		assert.Equal(t, "Project 2026", service.SuggestCustomWrapFolderName(input))
+	})
+
+	t.Run("falls back to basename when db is nil", func(t *testing.T) {
+		service := &ComicService{}
+		input := filepath.Join("parent", "Project DRAFT 2026")
+
+		assert.Equal(t, "Project DRAFT 2026", service.SuggestCustomWrapFolderName(input))
+	})
+
+	t.Run("empty input returns empty string", func(t *testing.T) {
+		service := &ComicService{}
+
+		assert.Equal(t, "", service.SuggestCustomWrapFolderName(""))
+	})
 }
 
 const expectedXML = `<?xml version="1.0"?>
