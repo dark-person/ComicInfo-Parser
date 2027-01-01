@@ -276,3 +276,10 @@ func (s *ComicService) RunSoftDelete() (errMsg string) {
 	}
 	return ""
 }
+
+// SuggestCustomWrapFolderName will suggest an folder name for custom wrap folder.
+//
+// If any failure during suggestion, if will use the basename of folder instead.
+func (s *ComicService) SuggestCustomWrapFolderName(originalDir string) string {
+	return filepath.Base(originalDir)
+}
