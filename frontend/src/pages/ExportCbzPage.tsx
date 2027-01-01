@@ -81,8 +81,7 @@ export default function ExportCbzPage({
     }, [originalDirectory]);
 
     /**
-     * Handler for click export .cbz only, export path will be the folder chosen by file chooser.
-     * @param isWrap is using wrap folder. If true, then export will include a folder warping cbz file, otherwise only cbz file will be exported.
+     * Handler for exporting .cbz to the folder chosen by the file chooser.
      * @returns nothing
      */
     function handleExportCbz() {
