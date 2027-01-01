@@ -122,6 +122,15 @@ After preview & press button to export, User can defined export folder, and expo
 | ![Export UI](screenshots/export.png) | ![Custom Export](screenshots/export_custom.png) |
 | ------------------------------------ | ----------------------------------------------- |
 
+#### Custom Folder Name Suggestion
+
+The custom folder name will auto filled with a suggested folder name, that removed user-configured user-configured unwanted words from the original folder name.
+
+To manage unwanted words in the UI, go to **Settings** → **General** → **Manage unwanted words** and click **Manage**. User can add/delete words from that UI.
+
+| ![Export UI](screenshots/settings.png) | ![Custom Export](screenshots/unwanted_words.png) |
+| -------------------------------------- | ------------------------------------------------ |
+
 #### Soft Delete after export
 
 If user has configured a trash bin (specified for this program), then they can tick "Soft delete after export" option.

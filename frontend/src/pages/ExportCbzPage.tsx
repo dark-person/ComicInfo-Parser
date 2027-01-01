@@ -22,6 +22,7 @@ import {
     ExportCbzWithWrap,
     GetDefaultOutputDirectory,
     RunSoftDelete,
+    SuggestCustomWrapFolderName,
 } from "@bindings/services/comicservice";
 
 /** Props Interface for ExportCbzPage */
@@ -59,16 +60,24 @@ export default function ExportCbzPage({
 
     // Set the export directory to input directory if it exists
     useEffect(() => {
-        if (originalDirectory !== undefined) {
-            // Load config from file
-            void GetDefaultOutputDirectory(originalDirectory).then((dir: string) => {
-                setDefaultDir(dir);
-                setExportDir(dir);
-            });
-
-            // Set custom wrap value
-            setCustomWrap(basename(originalDirectory));
+        // Ignore undefined directory
+        if (originalDirectory === undefined) {
+            return;
         }
+
+        // Load config from file
+        void GetDefaultOutputDirectory(originalDirectory).then((dir: string) => {
+            setDefaultDir(dir);
+            setExportDir(dir);
+        });
+
+        // Load custom wrap folder suggestion
+        SuggestCustomWrapFolderName(originalDirectory)
+            .then((dir) => setCustomWrap(dir))
+            .catch((err) => {
+                console.error(err);
+                setCustomWrap(basename(originalDirectory)); // Ensure never blank
+            });
     }, [originalDirectory]);
 
     /**

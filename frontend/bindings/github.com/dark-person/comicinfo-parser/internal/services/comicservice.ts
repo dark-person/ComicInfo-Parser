@@ -340,6 +340,15 @@ export function SetApp(app: application$0.App | null): $CancellablePromise<void>
     return $Call.ByID(336241784, app);
 }
 
+/**
+ * SuggestCustomWrapFolderName will suggest a folder name for the custom wrap folder.
+ * 
+ * If any failure occurs during suggestion, it will use the basename of the folder instead.
+ */
+export function SuggestCustomWrapFolderName(originalDir: string): $CancellablePromise<string> {
+    return $Call.ByID(1802943535, originalDir);
+}
+
 // Private type creation functions
 const $$createType0 = $models.AutomationResp.createFrom;
 const $$createType1 = $models.UnwantedWordsResp.createFrom;

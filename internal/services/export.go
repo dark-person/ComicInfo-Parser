@@ -13,6 +13,7 @@ import (
 	"github.com/dark-person/comicinfo-parser/internal/dataprovider/fsprov"
 	"github.com/dark-person/comicinfo-parser/internal/definitions"
 	"github.com/dark-person/comicinfo-parser/internal/dircheck"
+	"github.com/dark-person/comicinfo-parser/internal/plugins/dirprune"
 	"github.com/dark-person/comicinfo-parser/internal/store"
 	"github.com/rs/zerolog/log"
 )
@@ -275,4 +276,34 @@ func (s *ComicService) RunSoftDelete() (errMsg string) {
 		return err.Error()
 	}
 	return ""
+}
+
+// SuggestCustomWrapFolderName will suggest a folder name for the custom wrap folder.
+//
+// If any failure occurs during suggestion, it will use the basename of the folder instead.
+func (s *ComicService) SuggestCustomWrapFolderName(originalDir string) string {
+	if originalDir == "" {
+		return ""
+	}
+
+	// Basename
+	base := filepath.Base(originalDir)
+
+	// Run pruner for unwanted words
+	p := dirprune.New(s.DB)
+
+	result, err := p.Prune(base)
+	if err != nil {
+		log.Warn().
+			Err(err).
+			Str("dir", base).
+			Msg("failed to prune custom wrap folder name, falling back to basename")
+		return base
+	}
+
+	if result == "" {
+		return base
+	}
+
+	return result
 }
