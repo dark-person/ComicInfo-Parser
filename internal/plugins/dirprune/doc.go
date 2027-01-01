@@ -6,7 +6,7 @@
 // Pruning a folder name runs in two stages:
 //
 //  1. Word removal: remove unwanted words loaded from the configured database.
-//  2. Tidying: applies minimum formatter for space tidy .etc.
+//  2. Tidying: applies minimal formatter rules for space tidying, etc.
 //
 // # Basic Usage
 //

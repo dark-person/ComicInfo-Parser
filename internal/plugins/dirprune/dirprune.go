@@ -11,7 +11,7 @@ import (
 	"github.com/dark-person/lazydb"
 )
 
-// FolderNamePruner for remove unwanted word configured by user (which stored in database).
+// FolderNamePruner removes unwanted words configured by the user (stored in the database).
 //
 // Example:
 //
@@ -34,8 +34,8 @@ func New(db *lazydb.LazyDB) *FolderNamePruner {
 //
 // Unwanted words are detected by case-sensitive matching.
 //
-// This function assume basename will be passed.
-// Any full path will automatically converted to basename.
+// This function assumes basename will be passed.
+// Any full path will automatically be converted to basename.
 //
 // Example when unwanted words are "DRAFT" and "TEMP":
 //
