@@ -55,6 +55,20 @@ func NoSpaceAroundBar(input string) string {
 	return t
 }
 
+// NoSpaceBeforeCloseBracket removes a single ASCII space immediately before ']' and ')'.
+func NoSpaceBeforeCloseBracket(input string) string {
+	t := strings.ReplaceAll(input, " ]", "]")
+	t = strings.ReplaceAll(t, " )", ")")
+	return t
+}
+
+// NoSpaceAfterOpenBracket removes a single ASCII space immediately after '[' and '('.
+func NoSpaceAfterOpenBracket(input string) string {
+	t := strings.ReplaceAll(input, "[ ", "[")
+	t = strings.ReplaceAll(t, "( ", "(")
+	return t
+}
+
 // NormalizeBrackets replaces CJK and fullwidth square brackets with ASCII square brackets '[' and ']'.
 func NormalizeBrackets(input string) string {
 	t := input
