@@ -160,7 +160,8 @@ func TestNormalizeBrackets(t *testing.T) {
 		{name: "ASCII brackets unchanged", input: "[Tag] (Info)", want: "[Tag] (Info)"},
 		{name: "lenticular brackets", input: "【Author】Title", want: "[Author]Title"},
 		{name: "fullwidth square brackets", input: "［Group］Title", want: "[Group]Title"},
-		{name: "mixed brackets", input: "【A】［B］[C]", want: "[A][B][C]"},
+		{name: "fullwidth parentheses", input: "（Info）Title", want: "(Info)Title"},
+		{name: "mixed brackets", input: "【A】［B］（C）[D](E)", want: "[A][B](C)[D](E)"},
 	}
 
 	for _, tt := range tests {

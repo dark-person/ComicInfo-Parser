@@ -63,7 +63,8 @@ func NormalizeBrackets(input string) string {
 	t = strings.ReplaceAll(t, "】", "]")
 	t = strings.ReplaceAll(t, "［", "[")
 	t = strings.ReplaceAll(t, "］", "]")
-
+	t = strings.ReplaceAll(t, "（", "(")
+	t = strings.ReplaceAll(t, "）", ")")
 	return t
 }
 
