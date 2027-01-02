@@ -40,6 +40,15 @@ func TestAddRules(t *testing.T) {
 			f.AddRules(nil)
 		})
 	})
+
+	t.Run("nil others rule", func(t *testing.T) {
+		f := New()
+
+		assert.PanicsWithValue(t, "nil rule is passing", func() {
+			f.AddRules(NormalizeBrackets, nil, Trim)
+		})
+		assert.Empty(t, f.rules)
+	})
 }
 
 func TestDefault(t *testing.T) {
