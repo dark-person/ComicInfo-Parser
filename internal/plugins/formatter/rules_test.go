@@ -150,6 +150,49 @@ func TestNoSpaceAroundBar(t *testing.T) {
 	}
 }
 
+func TestNoSpaceBeforeCloseBracket(t *testing.T) {
+	tests := []struct {
+		name  string
+		input string
+		want  string
+	}{
+		{name: "empty", input: "", want: ""},
+		{name: "no brackets", input: "Title", want: "Title"},
+		{name: "square bracket", input: "[Tag ]", want: "[Tag]"},
+		{name: "round bracket", input: "(Info )", want: "(Info)"},
+		{name: "nested closing brackets", input: "[A (B) ]", want: "[A (B)]"},
+		{name: "single space only", input: "[Tag  ]", want: "[Tag ]"},
+		{name: "multiple occurrences", input: "[A ] (B ) [C (D ) ]", want: "[A] (B) [C (D)]"},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			assert.Equal(t, tt.want, NoSpaceBeforeCloseBracket(tt.input))
+		})
+	}
+}
+
+func TestNoSpaceAfterOpenBracket(t *testing.T) {
+	tests := []struct {
+		name  string
+		input string
+		want  string
+	}{
+		{name: "empty", input: "", want: ""},
+		{name: "no brackets", input: "Title", want: "Title"},
+		{name: "square bracket", input: "[ Tag]", want: "[Tag]"},
+		{name: "round bracket", input: "( Info)", want: "(Info)"},
+		{name: "single space only", input: "[  Tag]", want: "[ Tag]"},
+		{name: "multiple occurrences", input: "[ A] ( B) [ ( C)]", want: "[A] (B) [(C)]"},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			assert.Equal(t, tt.want, NoSpaceAfterOpenBracket(tt.input))
+		})
+	}
+}
+
 func TestNormalizeBrackets(t *testing.T) {
 	tests := []struct {
 		name  string

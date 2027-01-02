@@ -32,7 +32,8 @@ func Default() *Formatter {
 
 		// Clean up spacing, collapse space before strip
 		NoDuplicateSpaceAndTrim,
-		JoinClosingBrackets,
+		NoSpaceBeforeCloseBracket,
+		NoSpaceAfterOpenBracket,
 		NoSpaceAroundBar,
 
 		// Safe Cleanup

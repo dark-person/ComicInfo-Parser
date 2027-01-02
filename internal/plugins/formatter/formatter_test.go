@@ -175,6 +175,16 @@ func TestDefault(t *testing.T) {
 			want:  "Title｜Subtitle",
 		},
 		{
+			name:  "trims space after nested empty bracket",
+			input: "Title [Group ()] Subtitle",
+			want:  "Title [Group] Subtitle",
+		},
+		{
+			name:  "trims space before tag after empty bracket",
+			input: "[() Tag]",
+			want:  "[Tag]",
+		},
+		{
 			name:  "normalizes wave dashes",
 			input: "Title〜Part 1～2",
 			want:  "Title~Part 1~2",
