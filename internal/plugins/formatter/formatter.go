@@ -18,23 +18,21 @@ func New() *Formatter {
 func Default() *Formatter {
 	f := New()
 	f.AddRules(
-		// Replace special character
+		// Normalize special characters
 		NormalizeBrackets,
 		NormalizeWaveDash,
 
-		// Ensure space for bracket
+		// Remove empty brackets
+		NoDuplicateSpaceAndTrim,
+		NoEmptyBrackets,
+
+		// Ensure spacing around bracket boundaries
 		SpaceBeforeOpenBracket,
 		SpaceAfterCloseBracket,
 
-		// Remove space
+		// Clean up spacing, collapse space before strip
+		NoDuplicateSpaceAndTrim,
 		JoinClosingBrackets,
-		NoDuplicateSpaceAndTrim,
-
-		// Remove empty bracket with trim
-		NoEmptyBrackets,
-		NoDuplicateSpaceAndTrim,
-
-		// Remove space
 		NoSpaceAroundBar,
 
 		// Safe Cleanup
@@ -46,10 +44,15 @@ func Default() *Formatter {
 // AddRules appends one or more formatting rules to the formatter.
 // Rules are executed in the order they are added.
 //
-// It panics if the first rule is nil.
+// It panics if any provided rule is nil.
 func (f *Formatter) AddRules(rule formatterRule, others ...formatterRule) {
 	if rule == nil {
 		panic("nil rule is passing")
+	}
+	for _, r := range others {
+		if r == nil {
+			panic("nil rule is passing")
+		}
 	}
 
 	f.rules = append(f.rules, rule)
